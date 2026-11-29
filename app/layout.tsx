@@ -40,6 +40,35 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `(function(){try{var t=localStorage.getItem('theme');if(t!=='light')document.documentElement.setAttribute('data-theme','dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}})()`,
           }}
         />
+        {/* Structured data: tells search engines this is Armelle Boussidan's official site (29 Nov 2026) */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@graph': [
+                {
+                  '@type': 'Person',
+                  '@id': 'https://www.armelleboussidan.com/#person',
+                  name: 'Armelle Boussidan',
+                  url: 'https://www.armelleboussidan.com',
+                  jobTitle: ['Painter', 'Consultant'],
+                  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Université de Lyon' },
+                  knowsLanguage: ['fr', 'en', 'es'],
+                  sameAs: ['https://www.instagram.com/armelle.boussidan/'],
+                },
+                {
+                  '@type': 'WebSite',
+                  '@id': 'https://www.armelleboussidan.com/#website',
+                  name: 'Armelle Boussidan',
+                  url: 'https://www.armelleboussidan.com',
+                  publisher: { '@id': 'https://www.armelleboussidan.com/#person' },
+                  inLanguage: ['en', 'fr', 'es'],
+                },
+              ],
+            }),
+          }}
+        />
       </head>
       <body>
         {children}
