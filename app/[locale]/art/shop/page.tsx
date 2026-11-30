@@ -97,28 +97,28 @@ export default async function ShopPage({ params }: { params: Promise<{ locale: s
         {/* Compact header */}
         <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-10">
           <div>
-            <h1 className="font-serif text-4xl font-light text-[--color-charcoal]">{t('title')}</h1>
-            <p className="font-sans font-light text-sm text-[--color-muted] mt-1">{t('description')}</p>
+            <h1 className="font-serif text-4xl font-light text-(--color-charcoal)">{t('title')}</h1>
+            <p className="font-sans font-light text-sm text-(--color-muted) mt-1">{t('description')}</p>
           </div>
           <a
             href={REDBUBBLE_STORE}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[10px] uppercase tracking-[0.2em] font-sans text-[--color-gold] hover:text-[--color-charcoal] transition-colors shrink-0"
+            className="text-[10px] uppercase tracking-[0.2em] font-sans link-underline text-(--color-gold) hover:text-(--color-charcoal) transition-colors shrink-0"
           >
             {t('visitStore')}
           </a>
         </div>
-        <div className="w-12 h-px bg-[--color-gold] mb-10" />
+        <div className="w-12 h-px bg-(--color-gold) mb-10" />
 
         {/* Designs */}
         {designs.map((design, i) => (
-          <section key={design.name} className={`mb-20 pb-20 ${i < designs.length - 1 ? 'border-b border-[--color-border]' : ''}`}>
+          <section key={design.name} className={`mb-20 pb-20 ${i < designs.length - 1 ? 'border-b border-(--color-border)' : ''}`}>
             <div className="mb-8">
-              <h2 className="font-serif text-2xl font-light text-[--color-charcoal]">
+              <h2 className="font-serif text-2xl font-light text-(--color-charcoal)">
                 {design.name}
               </h2>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-[--color-muted] font-sans font-light mt-1">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-(--color-muted) font-sans font-light mt-1">
                 {design.series}
               </p>
             </div>
@@ -132,7 +132,7 @@ export default async function ShopPage({ params }: { params: Promise<{ locale: s
                   rel="noopener noreferrer"
                   className="group"
                 >
-                  <div className="aspect-square relative overflow-hidden rounded-lg bg-[--color-cream] border border-[--color-border] group-hover:border-[--color-gold] transition-colors duration-300">
+                  <div className="aspect-square relative overflow-hidden rounded-lg bg-(--color-cream) border border-(--color-border) group-hover:border-(--color-gold) transition-colors duration-300">
                     <Image
                       src={product.image}
                       alt={`${design.name} — ${productLabels[product.type]}`}
@@ -141,7 +141,7 @@ export default async function ShopPage({ params }: { params: Promise<{ locale: s
                       sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 20vw"
                     />
                   </div>
-                  <p className="text-[10px] uppercase tracking-[0.15em] text-[--color-muted] font-sans font-light mt-2 group-hover:text-[--color-gold] transition-colors">
+                  <p className="text-[10px] uppercase tracking-[0.15em] text-(--color-muted) font-sans font-light mt-2 group-hover:text-(--color-gold) transition-colors">
                     {productLabels[product.type]}
                   </p>
                 </a>

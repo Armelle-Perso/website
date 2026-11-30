@@ -104,25 +104,25 @@ export default async function CollectivesPage({ params }: { params: Promise<{ lo
       {/* Collectives */}
       <section className="max-w-5xl mx-auto px-6 pb-20 space-y-16">
         {collectives.map((col) => (
-          <div key={col.name} className="border-b border-[--color-border] pb-16 last:border-0">
+          <div key={col.name} className="border-b border-(--color-border) pb-16 last:border-0">
             <div className={col.images ? 'grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-12 lg:gap-16 items-start' : ''}>
               <div>
                 <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-4">
                   <h2 className="font-serif text-3xl font-light">
                     {col.link ? (
-                      <a href={col.link} target="_blank" rel="noopener noreferrer" className="hover:text-[--color-gold] transition-colors duration-300">
+                      <a href={col.link} target="_blank" rel="noopener noreferrer" className="hover:text-(--color-gold) transition-colors duration-300">
                         {col.name} <span className="text-lg">↗</span>
                       </a>
                     ) : col.name}
                   </h2>
-                  <span className="text-[10px] uppercase tracking-[0.2em] font-sans text-[--color-gold]">
+                  <span className="text-[10px] uppercase tracking-[0.2em] font-sans text-(--color-gold)">
                     {col.role[lang]}
                   </span>
                 </div>
-                <p className="text-[10px] uppercase tracking-[0.2em] font-sans text-[--color-muted] mb-4">
+                <p className="text-[10px] uppercase tracking-[0.2em] font-sans text-(--color-muted) mb-4">
                   {[col.location[lang], col.years].filter(Boolean).join(' · ')}
                 </p>
-                <p className="font-sans font-light text-sm leading-relaxed text-[--color-muted]">
+                <p className="font-sans font-light text-sm leading-relaxed text-(--color-muted)">
                   {col.description[lang]}
                 </p>
               </div>
@@ -147,12 +147,12 @@ export default async function CollectivesPage({ params }: { params: Promise<{ lo
       </section>
 
       {/* Residency: heading styled like the page title (PageHeader) */}
-      <div className="border-t border-[--color-border] pt-20 pb-16 md:pt-28 md:pb-20">
+      <div className="border-t border-(--color-border) pt-20 pb-16 md:pt-28 md:pb-20">
         <div className="max-w-7xl mx-auto px-6">
-          <h2 className="font-serif text-5xl md:text-6xl lg:text-7xl font-light leading-[0.9] tracking-tight text-[--color-charcoal]">
+          <h2 className="font-serif text-5xl md:text-6xl lg:text-7xl font-light leading-[0.9] tracking-tight text-(--color-charcoal)">
             {lang === 'fr' ? 'Résidence' : lang === 'es' ? 'Residencia' : 'Residency'}
           </h2>
-          <div className="mt-10 w-12 h-px bg-[--color-gold]" />
+          <div className="mt-10 w-12 h-px bg-(--color-gold)" />
         </div>
       </div>
       <section className="max-w-5xl mx-auto px-6 pb-20">
@@ -161,18 +161,18 @@ export default async function CollectivesPage({ params }: { params: Promise<{ lo
           <div>
             <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-4">
               <h2 className="font-serif text-3xl font-light">
-                <a href={residency.link} target="_blank" rel="noopener noreferrer" className="hover:text-[--color-gold] transition-colors duration-300">
+                <a href={residency.link} target="_blank" rel="noopener noreferrer" className="hover:text-(--color-gold) transition-colors duration-300">
                   {residency.name} <span className="text-lg">↗</span>
                 </a>
               </h2>
-              <span className="text-[10px] uppercase tracking-[0.2em] font-sans text-[--color-gold]">
+              <span className="text-[10px] uppercase tracking-[0.2em] font-sans text-(--color-gold)">
                 {residency.role[lang]}
               </span>
             </div>
-            <p className="text-[10px] uppercase tracking-[0.2em] font-sans text-[--color-muted] mb-4">
+            <p className="text-[10px] uppercase tracking-[0.2em] font-sans text-(--color-muted) mb-4">
               {residency.location[lang]} · {residency.years}
             </p>
-            <p className="font-sans font-light text-sm leading-relaxed text-[--color-muted]">
+            <p className="font-sans font-light text-sm leading-relaxed text-(--color-muted)">
               {residency.description[lang]}
             </p>
           </div>

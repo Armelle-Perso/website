@@ -47,8 +47,8 @@ export default function ContactForm() {
     }
   }
 
-  const inputClass = "w-full border-b border-[--color-border] bg-transparent px-0 py-3 font-sans text-sm focus:outline-none focus:border-[--color-gold] transition-colors placeholder:text-[--color-border]"
-  const labelClass = "block text-[10px] uppercase tracking-[0.2em] font-sans text-[--color-muted] mb-2"
+  const inputClass = "w-full border-b border-(--color-border) bg-transparent px-0 py-3 font-sans text-sm focus:outline-none focus:border-(--color-gold) transition-colors placeholder:text-(--color-border)"
+  const labelClass = "block text-[10px] uppercase tracking-[0.2em] font-sans text-(--color-muted) mb-2"
 
   return (
     <>
@@ -62,14 +62,14 @@ export default function ContactForm() {
 
           {/* Left: invitation text */}
           <div>
-            <p className="font-sans font-light text-sm leading-loose text-[--color-charcoal] mb-8">
+            <p className="font-sans font-light text-sm leading-loose text-(--color-charcoal) mb-8">
               {t('invitation')}
             </p>
-            <p className="font-sans font-light text-sm leading-loose text-[--color-muted] mb-10">
+            <p className="font-sans font-light text-sm leading-loose text-(--color-muted) mb-10">
               {t('noWrongReason')}
             </p>
-            <div className="w-8 h-px bg-[--color-gold] mb-8" />
-            <div className="space-y-4 text-[11px] uppercase tracking-[0.2em] font-sans text-[--color-muted]">
+            <div className="w-8 h-px bg-(--color-gold) mb-8" />
+            <div className="space-y-4 text-[11px] uppercase tracking-[0.2em] font-sans text-(--color-muted)">
               <p>{t('strasbourg')}</p>
               <p>{t('andalusia')}</p>
             </div>
@@ -78,15 +78,15 @@ export default function ContactForm() {
           {/* Right: form */}
           <div>
             {status === 'sent' ? (
-              <div className="py-20 border-t border-[--color-border]">
-                <div className="w-8 h-px bg-[--color-gold] mb-8" />
+              <div className="py-20 border-t border-(--color-border)">
+                <div className="w-8 h-px bg-(--color-gold) mb-8" />
                 <p className="font-serif text-3xl font-light mb-3">{t('thankYou')}</p>
-                <p className="text-[--color-muted] font-sans font-light text-sm leading-loose">
+                <p className="text-(--color-muted) font-sans font-light text-sm leading-loose">
                   {t('messageReceived')}
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-8 border-t border-[--color-border] pt-0">
+              <form onSubmit={handleSubmit} className="space-y-8 border-t border-(--color-border) pt-0">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-8">
                   <div>
                     <label className={labelClass}>{t('nameLabel')}</label>
@@ -134,8 +134,8 @@ export default function ContactForm() {
                 </div>
 
                 {/* Optional enrichment fields */}
-                <div className="border-t border-[--color-border] pt-8 space-y-8">
-                  <p className="text-[10px] uppercase tracking-[0.25em] font-sans text-[--color-border]">{t('optional')}</p>
+                <div className="border-t border-(--color-border) pt-8 space-y-8">
+                  <p className="text-[10px] uppercase tracking-[0.25em] font-sans text-(--color-border)">{t('optional')}</p>
 
                   <div>
                     <label className={labelClass}>{t('howFoundLabel')}</label>

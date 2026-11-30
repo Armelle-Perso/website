@@ -67,3 +67,13 @@ img {
 html[data-theme="dark"] .research-hero-img {
   filter: invert(1) hue-rotate(180deg);
 }
+
+/* Text links (not buttons, not menus): always underlined so they read as
+   links on phones too, where there is no hover; colour change on hover.
+   Her ask, 30 Nov 2026: "links look like the titles". */
+.link-underline {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: currentColor;
+}

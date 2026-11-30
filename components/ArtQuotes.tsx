@@ -44,20 +44,20 @@ export default function ArtQuotes({ quotes, source, bg }: { quotes: { text: stri
               style={{ opacity: 0, maskImage: 'linear-gradient(transparent, #000 35%, #000 65%, transparent)', WebkitMaskImage: 'linear-gradient(transparent, #000 35%, #000 65%, transparent)', background: `linear-gradient(color-mix(in srgb, var(--color-cream) 80%, transparent), color-mix(in srgb, var(--color-cream) 80%, transparent)), url(${q.bg || bg}) center / cover` }} />
           )}
           <figure ref={el => { refs.current[i] = el }} className="relative max-w-4xl text-center will-change-transform">
-            <div className="w-8 h-px bg-[--color-gold] mx-auto mb-10" />
-            <blockquote className="font-serif text-3xl md:text-5xl font-light italic leading-tight text-[--color-charcoal]">
+            <div className="w-8 h-px bg-(--color-gold) mx-auto mb-10" />
+            <blockquote className="font-serif text-3xl md:text-5xl font-light italic leading-tight text-(--color-charcoal)">
               {q.text}
             </blockquote>
-            <figcaption className="mt-8 text-[10px] md:text-xs uppercase tracking-[0.25em] font-sans font-light text-[--color-muted]">
+            <figcaption className="mt-8 text-[10px] md:text-xs uppercase tracking-[0.25em] font-sans font-light text-(--color-muted)">
               {q.author}
             </figcaption>
             {q.note && (
-              <p className="mt-3 text-xs font-sans font-light italic text-[--color-muted] leading-relaxed">{q.note}</p>
+              <p className="mt-3 text-xs font-sans font-light italic text-(--color-muted) leading-relaxed">{q.note}</p>
             )}
           </figure>
         </div>
       ))}
-      {source && <p className="max-w-4xl mx-auto px-6 pt-8 pb-24 text-center text-xs font-sans font-light italic text-[--color-muted] leading-relaxed">
+      {source && <p className="max-w-4xl mx-auto px-6 pt-8 pb-24 text-center text-xs font-sans font-light italic text-(--color-muted) leading-relaxed">
         {source}
       </p>}
     </section>

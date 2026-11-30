@@ -45,11 +45,11 @@ export default function Navigation() {
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + '/')
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[--color-border]" style={{ backgroundColor: 'var(--color-cream)' }}>
+    <header className="sticky top-0 z-50 border-b border-(--color-border)" style={{ backgroundColor: 'var(--color-cream)' }}>
       <nav className="max-w-7xl mx-auto px-6 flex items-center justify-between h-14">
 
         {/* Logo */}
-        <Link href="/" className="font-serif text-base tracking-[0.08em] hover:text-[--color-gold] transition-colors duration-300">
+        <Link href="/" className="font-serif text-base tracking-[0.08em] hover:text-(--color-gold) transition-colors duration-300">
           Armelle Boussidan
         </Link>
 
@@ -58,11 +58,11 @@ export default function Navigation() {
           {navLinks.map((link) =>
             link.children ? (
               <li key={link.href} className="relative group">
-                <Link href={link.href} className={`uppercase transition-colors duration-300 hover:text-[--color-gold] pb-px ${isActive(link.href) ? 'text-[--color-gold]' : 'text-[--color-charcoal]'}`}>
+                <Link href={link.href} className={`uppercase transition-colors duration-300 hover:text-(--color-gold) pb-px ${isActive(link.href) ? 'text-(--color-gold)' : 'text-(--color-charcoal)'}`}>
                   {link.label}
                 </Link>
                 {/* Dropdown */}
-                <ul className="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-56 border border-[--color-border] shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200" style={{ backgroundColor: 'var(--color-cream)' }}>
+                <ul className="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-56 border border-(--color-border) shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200" style={{ backgroundColor: 'var(--color-cream)' }}>
                   {link.children.map((child: any) => (
                     <li key={child.href}>
                       <Link
@@ -88,7 +88,7 @@ export default function Navigation() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className={`transition-colors duration-300 hover:text-[--color-gold] ${isActive(link.href) ? 'text-[--color-gold]' : 'text-[--color-charcoal]'}`}
+                  className={`transition-colors duration-300 hover:text-(--color-gold) ${isActive(link.href) ? 'text-(--color-gold)' : 'text-(--color-charcoal)'}`}
                 >
                   {link.label}
                 </Link>
@@ -113,15 +113,15 @@ export default function Navigation() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-[--color-border]" style={{ backgroundColor: 'var(--color-cream)' }}>
+        <div className="md:hidden border-t border-(--color-border)" style={{ backgroundColor: 'var(--color-cream)' }}>
           <ul className="px-6 py-6 space-y-0">
             {navLinks.map((link) =>
               link.children ? (
                 <li key={link.href}>
-                  <div className="flex items-center border-b border-[--color-border]">
+                  <div className="flex items-center border-b border-(--color-border)">
                     <Link
                       href={link.href}
-                      className="flex-1 py-3 text-[11px] font-sans font-light tracking-[0.18em] uppercase hover:text-[--color-gold] transition-colors"
+                      className="flex-1 py-3 text-[11px] font-sans font-light tracking-[0.18em] uppercase hover:text-(--color-gold) transition-colors"
                       onClick={() => setMobileOpen(false)}
                     >
                       {link.label}
@@ -140,7 +140,7 @@ export default function Navigation() {
                         <li key={child.href}>
                           <Link
                             href={child.href}
-                            className="block py-2.5 text-[11px] font-sans font-light tracking-[0.15em] uppercase text-[--color-muted] hover:text-[--color-charcoal] transition-colors"
+                            className="block py-2.5 text-[11px] font-sans font-light tracking-[0.15em] uppercase text-(--color-muted) hover:text-(--color-charcoal) transition-colors"
                             onClick={() => setMobileOpen(false)}
                           >
                             {child.label}
@@ -149,7 +149,7 @@ export default function Navigation() {
                             <Link
                               key={s.href}
                               href={s.href}
-                              className="block py-2 pl-5 text-[10px] font-sans font-light tracking-[0.15em] uppercase text-[--color-muted] hover:text-[--color-charcoal] transition-colors"
+                              className="block py-2 pl-5 text-[10px] font-sans font-light tracking-[0.15em] uppercase text-(--color-muted) hover:text-(--color-charcoal) transition-colors"
                               onClick={() => setMobileOpen(false)}
                             >
                               {s.label}

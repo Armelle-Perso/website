@@ -21,7 +21,7 @@ export default async function SketchesPage({ params }: { params: Promise<{ local
         subtitle="Art / Sketches"
       />
       <section className="max-w-7xl mx-auto px-6 py-16">
-        <p className="text-[--color-muted] font-sans text-center py-20">Coming soon.</p>
+        <p className="text-(--color-muted) font-sans text-center py-20">Coming soon.</p>
       </section>
     </>
   )

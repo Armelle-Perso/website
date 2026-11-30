@@ -11,7 +11,7 @@ export default function LinkM33({ text }: { text: string }) {
     <>
       {parts.map((part, i) =>
         part === 'M33' ? (
-          <a key={i} href={M33_URL} target="_blank" rel="noopener noreferrer" className="border-b border-[--color-gold] hover:text-[--color-gold] transition-colors duration-300">
+          <a key={i} href={M33_URL} target="_blank" rel="noopener noreferrer" className="border-b border-(--color-gold) hover:text-(--color-gold) transition-colors duration-300">
             M33
           </a>
         ) : (

@@ -192,12 +192,12 @@ export default async function ArtworkPage({
 
       {/* Breadcrumb + counter */}
       <div className="max-w-7xl mx-auto px-6 pt-24 pb-8 flex items-center justify-between gap-4">
-        <nav className="text-[10px] uppercase tracking-[0.25em] font-sans text-[--color-muted] flex items-center gap-3 min-w-0">
-          <Link href="/art/paintings" className="hover:text-[--color-charcoal] transition-colors shrink-0">{tNav('paintings')}</Link>
-          <span className="text-[--color-border]">/</span>
-          <Link href={`/art/paintings/${seriesSlug}`} className="hover:text-[--color-charcoal] transition-colors truncate">{artwork.subseries || seriesTitle}</Link>
-          <span className="text-[--color-border] shrink-0">/</span>
-          <span className="text-[--color-charcoal] truncate">{cleanTitle(artwork.title)}</span>
+        <nav className="text-[10px] uppercase tracking-[0.25em] font-sans text-(--color-muted) flex items-center gap-3 min-w-0">
+          <Link href="/art/paintings" className="hover:text-(--color-charcoal) transition-colors shrink-0">{tNav('paintings')}</Link>
+          <span className="text-(--color-border)">/</span>
+          <Link href={`/art/paintings/${seriesSlug}`} className="hover:text-(--color-charcoal) transition-colors truncate">{artwork.subseries || seriesTitle}</Link>
+          <span className="text-(--color-border) shrink-0">/</span>
+          <span className="text-(--color-charcoal) truncate">{cleanTitle(artwork.title)}</span>
         </nav>
         <ContextualArtworkCounter series={seriesCount} available={availableCount} />
       </div>
@@ -215,14 +215,14 @@ export default async function ArtworkPage({
                   alt={cleanTitle(artwork.title)}
                   width={imgDims.width}
                   height={imgDims.height}
-                  className="w-auto max-w-full max-h-[85vh] bg-[--color-gold-light]"
+                  className="w-auto max-w-full max-h-[85vh] bg-(--color-gold-light)"
                   priority
                   sizes="(max-width: 1024px) 100vw, 60vw"
                 />
               </ContextualFullscreenImage>
               <ContextualSwipeHint series={seriesNav} available={availableNav} />
             </>) : (
-              <div className="aspect-[4/3] flex items-center justify-center text-[--color-muted] font-serif text-2xl">
+              <div className="aspect-[4/3] flex items-center justify-center text-(--color-muted) font-serif text-2xl">
                 {cleanTitle(artwork.title)}
               </div>
             )}
@@ -232,43 +232,43 @@ export default async function ArtworkPage({
           <div className="lg:sticky lg:top-28">
             {/* series years, unless the Year field below already says the same */}
             {seriesYear && String(seriesYear).trim() !== String(artwork.year || seriesYear).trim() && (
-              <p className="text-[10px] uppercase tracking-[0.3em] text-[--color-gold] font-sans font-light mb-6">
+              <p className="text-[10px] uppercase tracking-[0.3em] text-(--color-gold) font-sans font-light mb-6">
                 {seriesYear}
               </p>
             )}
 
-            <h1 className="font-serif text-4xl md:text-5xl font-light leading-[0.95] tracking-tight text-[--color-charcoal] mb-8">
+            <h1 className="font-serif text-4xl md:text-5xl font-light leading-[0.95] tracking-tight text-(--color-charcoal) mb-8">
               {cleanTitle(artwork.title)}
             </h1>
 
-            <div className="w-8 h-px bg-[--color-gold] mb-8" />
+            <div className="w-8 h-px bg-(--color-gold) mb-8" />
 
             {/* Metadata */}
             <dl className="space-y-4 mb-10">
               {medium && (
                 <div>
-                  <dt className="text-[10px] uppercase tracking-[0.2em] font-sans text-[--color-muted] mb-1">{t('medium')}</dt>
-                  <dd className="font-sans text-sm text-[--color-charcoal] font-light">{medium}</dd>
+                  <dt className="text-[10px] uppercase tracking-[0.2em] font-sans text-(--color-muted) mb-1">{t('medium')}</dt>
+                  <dd className="font-sans text-sm text-(--color-charcoal) font-light">{medium}</dd>
                 </div>
               )}
               {artwork.dimensions && !artwork.hideDimensions && (
                 <div>
-                  <dt className="text-[10px] uppercase tracking-[0.2em] font-sans text-[--color-muted] mb-1">{t('dimensions')}</dt>
-                  <dd className="font-sans text-sm text-[--color-charcoal] font-light">{artwork.dimensions}</dd>
+                  <dt className="text-[10px] uppercase tracking-[0.2em] font-sans text-(--color-muted) mb-1">{t('dimensions')}</dt>
+                  <dd className="font-sans text-sm text-(--color-charcoal) font-light">{artwork.dimensions}</dd>
                 </div>
               )}
               {(artwork.year || seriesYear) && (
                 <div>
-                  <dt className="text-[10px] uppercase tracking-[0.2em] font-sans text-[--color-muted] mb-1">{t('year')}</dt>
-                  <dd className="font-sans text-sm text-[--color-charcoal] font-light">{artwork.year || seriesYear}</dd>
+                  <dt className="text-[10px] uppercase tracking-[0.2em] font-sans text-(--color-muted) mb-1">{t('year')}</dt>
+                  <dd className="font-sans text-sm text-(--color-charcoal) font-light">{artwork.year || seriesYear}</dd>
                 </div>
               )}
               {artwork.link && (
                 <div>
-                  <dt className="text-[10px] uppercase tracking-[0.2em] font-sans text-[--color-muted] mb-1">Listen</dt>
+                  <dt className="text-[10px] uppercase tracking-[0.2em] font-sans text-(--color-muted) mb-1">Listen</dt>
                   <dd>
                     <a href={artwork.link} target="_blank" rel="noopener noreferrer"
-                      className="font-sans text-sm font-light text-[--color-gold] hover:text-[--color-charcoal] transition-colors duration-300">
+                      className="font-sans text-sm font-light link-underline text-(--color-gold) hover:text-(--color-charcoal) transition-colors duration-300">
                       {artwork.link.replace(/^https?:\/\//, '').replace(/\/$/, '')} →
                     </a>
                   </dd>
@@ -277,10 +277,10 @@ export default async function ArtworkPage({
             </dl>
 
             {/* Availability */}
-            <div className="border-t border-[--color-border] pt-8">
+            <div className="border-t border-(--color-border) pt-8">
               {artwork.available === true ? (
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.2em] font-sans text-[--color-gold] mb-5">
+                  <p className="text-[10px] uppercase tracking-[0.2em] font-sans text-(--color-gold) mb-5">
                     {t('available')}
                   </p>
                   <Link
@@ -292,7 +292,7 @@ export default async function ArtworkPage({
                   <OnShowLine artworkSlug={artworkSlug} locale={locale} />
                 </div>
               ) : artwork.available === false ? (
-                <p className="text-[10px] uppercase tracking-[0.2em] font-sans text-[--color-muted]">
+                <p className="text-[10px] uppercase tracking-[0.2em] font-sans text-(--color-muted)">
                   {t(MISSING_SERIES.has(seriesSlug) ? 'missing' : 'notAvailable')}
                 </p>
               ) : (
@@ -306,12 +306,12 @@ export default async function ArtworkPage({
             </div>
 
             {fate && (
-              <p className="mt-8 font-serif text-base italic font-light leading-relaxed text-[--color-charcoal]">
+              <p className="mt-8 font-serif text-base italic font-light leading-relaxed text-(--color-charcoal)">
                 {t(fate.key)}
                 {fate.href && fate.linkKey && (
                   <>
                     {' '}
-                    <Link href={fate.href} className="not-italic font-sans text-[11px] uppercase tracking-[0.2em] text-[--color-gold] hover:text-[--color-charcoal] transition-colors duration-300">
+                    <Link href={fate.href} className="not-italic font-sans text-[11px] uppercase tracking-[0.2em] link-underline text-(--color-gold) hover:text-(--color-charcoal) transition-colors duration-300">
                       {t(fate.linkKey)}
                     </Link>
                   </>
@@ -320,16 +320,16 @@ export default async function ArtworkPage({
             )}
 
             {/* Series context */}
-            <div className="mt-10 pt-8 border-t border-[--color-border]">
-              <p className="text-[10px] uppercase tracking-[0.2em] font-sans text-[--color-muted] mb-3">{t('series')}</p>
+            <div className="mt-10 pt-8 border-t border-(--color-border)">
+              <p className="text-[10px] uppercase tracking-[0.2em] font-sans text-(--color-muted) mb-3">{t('series')}</p>
               <Link
                 href={`/art/paintings/${seriesSlug}`}
-                className="font-serif text-lg font-light hover:text-[--color-muted] transition-colors duration-300"
+                className="font-serif text-lg font-light hover:text-(--color-muted) transition-colors duration-300"
               >
                 {artwork.subseries || seriesTitle}
               </Link>
               {seriesYear && (
-                <span className="text-[--color-muted] font-sans text-xs ml-3">— {seriesYear}</span>
+                <span className="text-(--color-muted) font-sans text-xs ml-3">— {seriesYear}</span>
               )}
             </div>
           </div>
@@ -339,18 +339,18 @@ export default async function ArtworkPage({
       {/* Catalogue text, for the works written up in the 2014 monograph */}
       {catalogueNote && (
         <div className="max-w-7xl mx-auto px-6 pb-16">
-          <figure className="max-w-2xl border-t border-[--color-border] pt-10">
-            <figcaption className="text-[10px] uppercase tracking-[0.25em] font-sans text-[--color-gold] mb-6">
+          <figure className="max-w-2xl border-t border-(--color-border) pt-10">
+            <figcaption className="text-[10px] uppercase tracking-[0.25em] font-sans text-(--color-gold) mb-6">
               {t('catalogueLabel')}
             </figcaption>
-            <blockquote className="space-y-4 font-serif text-base md:text-lg font-light leading-relaxed text-[--color-charcoal]">
+            <blockquote className="space-y-4 font-serif text-base md:text-lg font-light leading-relaxed text-(--color-charcoal)">
               {catalogueNote.map((para, i) => <p key={i}>{para}</p>)}
             </blockquote>
-            <p className="mt-6 text-xs font-sans font-light italic text-[--color-muted]">
+            <p className="mt-6 text-xs font-sans font-light italic text-(--color-muted)">
               {t('catalogueSource')}
             </p>
             {t('catalogueTranslated') && (
-              <p className="mt-1 text-xs font-sans font-light text-[--color-muted]">{t('catalogueTranslated')}</p>
+              <p className="mt-1 text-xs font-sans font-light text-(--color-muted)">{t('catalogueTranslated')}</p>
             )}
           </figure>
         </div>
@@ -360,12 +360,12 @@ export default async function ArtworkPage({
       <ContextualNextCard series={seriesNav} available={availableNav} />
 
       {/* Bottom: back link */}
-      <div className="border-t border-[--color-border] max-w-7xl mx-auto px-6 py-12 pb-24 flex items-center justify-center">
+      <div className="border-t border-(--color-border) max-w-7xl mx-auto px-6 py-12 pb-24 flex items-center justify-center">
         <ContextualSwitch
           available={
             <Link
               href="/art/available"
-              className="text-[10px] uppercase tracking-[0.25em] font-sans text-[--color-muted] hover:text-[--color-charcoal] transition-colors duration-300"
+              className="text-[10px] uppercase tracking-[0.25em] font-sans text-(--color-muted) hover:text-(--color-charcoal) transition-colors duration-300"
             >
               {t('backToAvailable')}
             </Link>
@@ -373,7 +373,7 @@ export default async function ArtworkPage({
           series={
             <Link
               href={`/art/paintings/${seriesSlug}`}
-              className="text-[10px] uppercase tracking-[0.25em] font-sans text-[--color-muted] hover:text-[--color-charcoal] transition-colors duration-300"
+              className="text-[10px] uppercase tracking-[0.25em] font-sans text-(--color-muted) hover:text-(--color-charcoal) transition-colors duration-300"
             >
               {t('allWorksIn', { series: seriesTitle })}
             </Link>

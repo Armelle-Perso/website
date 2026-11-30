@@ -42,7 +42,7 @@ export default async function PaintingsPage({ params }: { params: Promise<{ loca
       />
       {/* Follows on from the header's own line, so it reads as one block */}
       <div className="max-w-7xl mx-auto px-6 mt-5">
-        <p className="max-w-2xl text-sm text-[--color-muted] font-sans font-light leading-relaxed">
+        <p className="max-w-2xl text-sm text-(--color-muted) font-sans font-light leading-relaxed">
           {t('materials')}
         </p>
         <Link href="/art/creative-path" className="inline-block mt-5 font-serif text-xl md:text-2xl font-light text-[--color-charcoal] border-b border-[--color-gold] pb-1 hover:text-[--color-gold] transition-colors duration-300">
@@ -55,7 +55,7 @@ export default async function PaintingsPage({ params }: { params: Promise<{ loca
           {/* ── Available Works — pinned first ── */}
           {totalAvailable > 0 && (
             <Link href="/art/available" className="group flex flex-col items-center text-center">
-              <div className="w-full aspect-square overflow-hidden rounded-full bg-[--color-gold-light] mb-6 relative">
+              <div className="w-full aspect-square overflow-hidden rounded-full bg-(--color-gold-light) mb-6 relative">
                 {/* Cover image from first available painting */}
                 <Image
                   src="/images/available-cover.jpg"
@@ -65,15 +65,15 @@ export default async function PaintingsPage({ params }: { params: Promise<{ loca
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
                 {/* Gold overlay with count */}
-                <div className="absolute inset-0 rounded-full bg-[--color-charcoal]/40 group-hover:bg-[--color-charcoal]/50 transition-colors duration-500 flex flex-col items-center justify-center gap-1">
+                <div className="absolute inset-0 rounded-full bg-[#1C1C1C]/40 group-hover:bg-[#1C1C1C]/50 transition-colors duration-500 flex flex-col items-center justify-center gap-1">
                   <p className="font-serif text-white text-3xl font-light leading-none">{totalAvailable}</p>
                   <p className="text-[9px] uppercase tracking-[0.25em] font-sans text-white/80 font-light">{t('originals')}</p>
                 </div>
               </div>
-              <h2 className="font-serif text-xl font-light group-hover:text-[--color-muted] transition-colors duration-300">
+              <h2 className="font-serif text-xl font-light group-hover:text-(--color-muted) transition-colors duration-300">
                 {t('availableWorks')}
               </h2>
-              <p className="mt-1.5 text-[9px] uppercase tracking-[0.2em] font-sans text-[--color-gold] font-light">
+              <p className="mt-1.5 text-[9px] uppercase tracking-[0.2em] font-sans text-(--color-gold) font-light">
                 {t('inquire')}
               </p>
             </Link>
@@ -86,7 +86,7 @@ export default async function PaintingsPage({ params }: { params: Promise<{ loca
               href={`/art/paintings/${s.slug.current}`}
               className="group flex flex-col items-center text-center"
             >
-              <div className="w-full aspect-square overflow-hidden rounded-full bg-[--color-gold-light] mb-6">
+              <div className="w-full aspect-square overflow-hidden rounded-full bg-(--color-gold-light) mb-6">
                 {s.coverImage ? (
                   <Image
                     src={urlFor(s.coverImage).width(500).height(500).fit('crop').url()}
@@ -96,17 +96,17 @@ export default async function PaintingsPage({ params }: { params: Promise<{ loca
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-[--color-muted] font-serif text-xl">
+                  <div className="w-full h-full flex items-center justify-center text-(--color-muted) font-serif text-xl">
                     {s.title}
                   </div>
                 )}
               </div>
               {s.year && !/^\d{4}/.test(s.title) && (
-                <p className="text-[10px] uppercase tracking-[0.25em] text-[--color-gold] font-sans font-light mb-2">
+                <p className="text-[10px] uppercase tracking-[0.25em] text-(--color-gold) font-sans font-light mb-2">
                   {s.year}
                 </p>
               )}
-              <h2 className="font-serif text-xl font-light group-hover:text-[--color-muted] transition-colors duration-300">
+              <h2 className="font-serif text-xl font-light group-hover:text-(--color-muted) transition-colors duration-300">
                 {s.title}
               </h2>
             </Link>
@@ -118,7 +118,7 @@ export default async function PaintingsPage({ params }: { params: Promise<{ loca
               href={`/art/paintings/${peopleSeries.slug.current}`}
               className="group flex flex-col items-center text-center"
             >
-              <div className="w-full aspect-square overflow-hidden rounded-full bg-[--color-gold-light] mb-6">
+              <div className="w-full aspect-square overflow-hidden rounded-full bg-(--color-gold-light) mb-6">
                 {peopleSeries.coverImage ? (
                   <Image
                     src={urlFor(peopleSeries.coverImage).width(500).height(500).url()}
@@ -128,12 +128,12 @@ export default async function PaintingsPage({ params }: { params: Promise<{ loca
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-[--color-muted] font-serif text-base px-4 text-center">
+                  <div className="w-full h-full flex items-center justify-center text-(--color-muted) font-serif text-base px-4 text-center">
                     {peopleSeries.title}
                   </div>
                 )}
               </div>
-              <h2 className="font-serif text-xl font-light group-hover:text-[--color-muted] transition-colors duration-300">
+              <h2 className="font-serif text-xl font-light group-hover:text-(--color-muted) transition-colors duration-300">
                 {t('peopleSection')}
               </h2>
             </Link>

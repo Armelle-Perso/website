@@ -152,15 +152,15 @@ export default async function ConsultingPage({ params }: { params: Promise<{ loc
             <WordCloud locale={locale} />
           </div>
           <div className="order-1 lg:order-2">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-[--color-muted] font-sans font-light mb-4">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-(--color-muted) font-sans font-light mb-4">
               {t('subtitle')}
             </p>
             <div className="flex items-center gap-5 mb-6">
-              <h1 className="font-serif text-5xl md:text-7xl font-light leading-[0.9] tracking-tight text-[--color-charcoal]">
+              <h1 className="font-serif text-5xl md:text-7xl font-light leading-[0.9] tracking-tight text-(--color-charcoal)">
                 {t('title')}
               </h1>
               {settings?.heroImage && (
-                <div className="shrink-0 h-20 w-20 md:h-24 md:w-24 overflow-hidden rounded-full ring-1 ring-[--color-border]">
+                <div className="shrink-0 h-20 w-20 md:h-24 md:w-24 overflow-hidden rounded-full ring-1 ring-(--color-border)">
                   <Image
                     src={urlFor(settings.heroImage).width(400).height(500).url()}
                     alt={settings.heroImageAlt || 'Armelle Boussidan'}
@@ -171,15 +171,15 @@ export default async function ConsultingPage({ params }: { params: Promise<{ loc
                 </div>
               )}
             </div>
-            <p className="font-serif text-lg md:text-xl font-light text-[--color-muted] mb-6">
+            <p className="font-serif text-lg md:text-xl font-light text-(--color-muted) mb-6">
               {t('tagline')}
             </p>
-            <div className="w-8 h-px bg-[--color-gold] mb-6" />
+            <div className="w-8 h-px bg-(--color-gold) mb-6" />
             <div className="space-y-4">
-              <p className="font-sans font-light text-sm leading-relaxed text-[--color-charcoal]">
+              <p className="font-sans font-light text-sm leading-relaxed text-(--color-charcoal)">
                 {t('intro')}
               </p>
-              <p className="font-sans font-light text-sm leading-relaxed text-[--color-charcoal]">
+              <p className="font-sans font-light text-sm leading-relaxed text-(--color-charcoal)">
                 {t('vision')}
               </p>
             </div>
@@ -190,28 +190,28 @@ export default async function ConsultingPage({ params }: { params: Promise<{ loc
       <div className="max-w-7xl mx-auto px-6 pb-32">
 
         {/* Services */}
-        <section id="services" className="scroll-mt-24 mb-28 pb-28 border-b border-[--color-border]">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-[--color-gold] font-sans font-light mb-10">
+        <section id="services" className="scroll-mt-24 mb-28 pb-28 border-b border-(--color-border)">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-(--color-gold) font-sans font-light mb-10">
             {t('servicesTitle')}
           </p>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
             {services.map((s) => (
               <div key={s.title}>
                 <h3 className="font-serif text-xl font-light mb-1">{s.title}</h3>
-                <p className="text-[11px] uppercase tracking-[0.15em] text-[--color-muted] font-sans font-light">{s.desc}</p>
+                <p className="text-[11px] uppercase tracking-[0.15em] text-(--color-muted) font-sans font-light">{s.desc}</p>
               </div>
             ))}
           </div>
         </section>
 
         {/* Professional Path */}
-        <section id="references" className="scroll-mt-24 mb-28 pb-28 border-b border-[--color-border]">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-[--color-gold] font-sans font-light mb-10">
+        <section id="references" className="scroll-mt-24 mb-28 pb-28 border-b border-(--color-border)">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-(--color-gold) font-sans font-light mb-10">
             {t('professionalPath')}
           </p>
           <div className="space-y-0">
             {professionalPath.map((item) => (
-              <div key={item.org} className="border-b border-[--color-border] py-5 flex items-start gap-4">
+              <div key={item.org} className="border-b border-(--color-border) py-5 flex items-start gap-4">
                 {item.logo && (
                   <Image
                     src={item.logo}
@@ -226,28 +226,28 @@ export default async function ConsultingPage({ params }: { params: Promise<{ loc
                     <div className="flex flex-wrap items-baseline gap-x-3">
                       {item.external ? (
                         <>
-                          <a href={item.href} target="_blank" rel="noopener noreferrer" className="font-serif text-base font-light hover:text-[--color-gold] transition-colors">
+                          <a href={item.href} target="_blank" rel="noopener noreferrer" className="font-serif text-base font-light hover:text-(--color-gold) transition-colors">
                             {item.org}
                           </a>
                           {item.org2 && (
                             <>
                               <span className="font-serif text-base font-light">&</span>
-                              <a href={item.href2} target="_blank" rel="noopener noreferrer" className="font-serif text-base font-light hover:text-[--color-gold] transition-colors">
+                              <a href={item.href2} target="_blank" rel="noopener noreferrer" className="font-serif text-base font-light hover:text-(--color-gold) transition-colors">
                                 {item.org2}
                               </a>
                             </>
                           )}
                         </>
                       ) : (
-                        <Link href={item.href} className="font-serif text-base font-light hover:text-[--color-gold] transition-colors">
+                        <Link href={item.href} className="font-serif text-base font-light hover:text-(--color-gold) transition-colors">
                           {item.org}
                         </Link>
                       )}
-                      <span className="text-[11px] font-sans font-light text-[--color-muted]">{item.role}</span>
+                      <span className="text-[11px] font-sans font-light text-(--color-muted)">{item.role}</span>
                     </div>
-                    <p className="mt-0.5 text-[11px] font-sans font-light text-[--color-muted] leading-relaxed"><LinkM33 text={item.desc} /></p>
+                    <p className="mt-0.5 text-[11px] font-sans font-light text-(--color-muted) leading-relaxed"><LinkM33 text={item.desc} /></p>
                   </div>
-                  <span className="text-[10px] uppercase tracking-[0.2em] font-sans text-[--color-gold] shrink-0">
+                  <span className="text-[10px] uppercase tracking-[0.2em] font-sans text-(--color-gold) shrink-0">
                     {item.dates}
                   </span>
                 </div>
@@ -263,25 +263,25 @@ export default async function ConsultingPage({ params }: { params: Promise<{ loc
 
         {/* Selected Projects (Sanity-driven) */}
         {featured.length > 0 && (
-          <section className="mb-28 pb-28 border-b border-[--color-border]">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-[--color-gold] font-sans font-light mb-10">
+          <section className="mb-28 pb-28 border-b border-(--color-border)">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-(--color-gold) font-sans font-light mb-10">
               {t('selectedProjects')}
             </p>
             <div className="space-y-0">
               {featured.map((p: any) => (
-                <div key={p._id} className="border-b border-[--color-border] py-5 flex items-baseline justify-between gap-6">
+                <div key={p._id} className="border-b border-(--color-border) py-5 flex items-baseline justify-between gap-6">
                   <div>
                     <p className="font-serif text-base font-light">{p.title}</p>
-                    {p.description && <p className="mt-0.5 text-[11px] text-[--color-muted] font-sans font-light">{p.description}</p>}
+                    {p.description && <p className="mt-0.5 text-[11px] text-(--color-muted) font-sans font-light">{p.description}</p>}
                     {p.services?.length > 0 && (
                       <div className="flex flex-wrap gap-2 mt-2">
                         {p.services.map((s: string) => (
-                          <span key={s} className="text-xs border border-[--color-border] px-2 py-0.5 font-sans text-[--color-muted]">{s}</span>
+                          <span key={s} className="text-xs border border-(--color-border) px-2 py-0.5 font-sans text-(--color-muted)">{s}</span>
                         ))}
                       </div>
                     )}
                   </div>
-                  <span className="text-[10px] uppercase tracking-[0.2em] font-sans text-[--color-gold] shrink-0">
+                  <span className="text-[10px] uppercase tracking-[0.2em] font-sans text-(--color-gold) shrink-0">
                     {p.year}
                   </span>
                 </div>
@@ -291,22 +291,22 @@ export default async function ConsultingPage({ params }: { params: Promise<{ loc
         )}
 
         {/* Education & Training — 2 columns like about page */}
-        <section id="education" className="scroll-mt-24 mb-28 pb-28 border-b border-[--color-border]">
+        <section id="education" className="scroll-mt-24 mb-28 pb-28 border-b border-(--color-border)">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             {/* Education */}
             <div>
-              <p className="text-[10px] uppercase tracking-[0.3em] text-[--color-gold] font-sans font-light mb-8">
+              <p className="text-[10px] uppercase tracking-[0.3em] text-(--color-gold) font-sans font-light mb-8">
                 {t('education')}
               </p>
               <div className="space-y-0">
                 {education.map((item) => (
-                  <div key={item.title} className="border-b border-[--color-border] py-5 flex items-baseline justify-between gap-6">
+                  <div key={item.title} className="border-b border-(--color-border) py-5 flex items-baseline justify-between gap-6">
                     <div>
                       <p className="font-serif text-base font-light">{item.title}</p>
-                      <p className="text-[11px] font-sans font-light text-[--color-muted] mt-0.5">{item.place}</p>
-                      <p className="text-[11px] font-sans font-light text-[--color-muted] mt-0.5">{item.detail}</p>
+                      <p className="text-[11px] font-sans font-light text-(--color-muted) mt-0.5">{item.place}</p>
+                      <p className="text-[11px] font-sans font-light text-(--color-muted) mt-0.5">{item.detail}</p>
                     </div>
-                    <span className="text-[10px] uppercase tracking-[0.2em] font-sans text-[--color-gold] shrink-0">
+                    <span className="text-[10px] uppercase tracking-[0.2em] font-sans text-(--color-gold) shrink-0">
                       {item.date}
                     </span>
                   </div>
@@ -316,19 +316,19 @@ export default async function ConsultingPage({ params }: { params: Promise<{ loc
 
             {/* Additional Training */}
             <div>
-              <p className="text-[10px] uppercase tracking-[0.3em] text-[--color-gold] font-sans font-light mb-8">
+              <p className="text-[10px] uppercase tracking-[0.3em] text-(--color-gold) font-sans font-light mb-8">
                 {t('additionalTraining')}
               </p>
               <div className="space-y-0">
                 {training.map((item) => (
-                  <div key={item.title} className="border-b border-[--color-border] py-5 flex items-baseline justify-between gap-6">
+                  <div key={item.title} className="border-b border-(--color-border) py-5 flex items-baseline justify-between gap-6">
                     <div>
                       <p className="font-serif text-base font-light">{item.title}</p>
-                      <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-[11px] font-sans font-light text-[--color-muted] hover:text-[--color-charcoal] transition-colors">
+                      <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-[11px] font-sans font-light text-(--color-muted) hover:text-(--color-charcoal) transition-colors">
                         {item.place}
                       </a>
                     </div>
-                    <span className="text-[10px] uppercase tracking-[0.2em] font-sans text-[--color-gold] shrink-0">
+                    <span className="text-[10px] uppercase tracking-[0.2em] font-sans text-(--color-gold) shrink-0">
                       {item.date}
                     </span>
                   </div>
@@ -339,23 +339,23 @@ export default async function ConsultingPage({ params }: { params: Promise<{ loc
         </section>
 
         {/* Publications */}
-        <section className="mb-28 pb-28 border-b border-[--color-border]">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-[--color-gold] font-sans font-light mb-10">
+        <section className="mb-28 pb-28 border-b border-(--color-border)">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-(--color-gold) font-sans font-light mb-10">
             {nav('research')}
           </p>
           {/* Link sits under the paragraph, not at the far right (her ask, 30 Nov 2026) */}
           <div className="flex flex-col items-start gap-6">
             <div className="max-w-2xl">
-              <h3 className="font-serif text-2xl md:text-3xl font-light text-[--color-charcoal] mb-3 leading-tight">
+              <h3 className="font-serif text-2xl md:text-3xl font-light text-(--color-charcoal) mb-3 leading-tight">
                 {t('publicationsTitle')}
               </h3>
-              <p className="font-sans font-light text-sm text-[--color-muted] leading-relaxed">
+              <p className="font-sans font-light text-sm text-(--color-muted) leading-relaxed">
                 {t('publicationsDesc')}
               </p>
             </div>
             <Link
               href="/consulting/publications"
-              className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] font-sans font-light text-[--color-gold] hover:text-[--color-charcoal] transition-colors shrink-0"
+              className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] font-sans font-light link-underline text-(--color-gold) hover:text-(--color-charcoal) transition-colors shrink-0"
             >
               {t('viewPublications')}
             </Link>
@@ -363,15 +363,15 @@ export default async function ConsultingPage({ params }: { params: Promise<{ loc
         </section>
 
         {/* Languages */}
-        <section className="mb-28 pb-28 border-b border-[--color-border]">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-[--color-gold] font-sans font-light mb-10">
+        <section className="mb-28 pb-28 border-b border-(--color-border)">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-(--color-gold) font-sans font-light mb-10">
             {t('languages')}
           </p>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
             {languages.map((item) => (
               <div key={item.lang}>
                 <h3 className="font-serif text-xl font-light mb-1">{item.lang}</h3>
-                <p className="text-[11px] uppercase tracking-[0.15em] text-[--color-muted] font-sans font-light">{item.level}</p>
+                <p className="text-[11px] uppercase tracking-[0.15em] text-(--color-muted) font-sans font-light">{item.level}</p>
               </div>
             ))}
           </div>
@@ -380,12 +380,12 @@ export default async function ConsultingPage({ params }: { params: Promise<{ loc
       </div>
 
       {/* CTA */}
-      <section className="bg-[--color-gold-light] border-t border-[--color-border] py-16">
+      <section className="bg-(--color-gold-light) border-t border-(--color-border) py-16">
         <div className="max-w-3xl mx-auto px-6 text-center">
-          <p className="text-[--color-gold] font-sans text-sm font-medium tracking-wide uppercase mb-3">{t('availability')}</p>
+          <p className="text-(--color-gold) font-sans text-sm font-medium tracking-wide uppercase mb-3">{t('availability')}</p>
           <h2 className="font-serif text-3xl mb-4">{t('collaboratorTitle')}</h2>
-          <p className="text-[--color-muted] font-sans mb-8">{t('collaboratorDesc')}</p>
-          <Link href="/contact" className="inline-block bg-[--color-charcoal] text-white px-10 py-4 text-sm font-sans font-medium tracking-wide hover:bg-[--color-gold] transition-colors">
+          <p className="text-(--color-muted) font-sans mb-8">{t('collaboratorDesc')}</p>
+          <Link href="/contact" className="inline-block bg-(--color-charcoal) text-(--color-cream) px-10 py-4 text-sm font-sans font-medium tracking-wide">
             {t('getInTouch')}
           </Link>
         </div>

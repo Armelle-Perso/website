@@ -77,7 +77,7 @@ export default async function PaintingSeriesPage({ params }: { params: Promise<{
 
       {localizedField(data, 'description', locale) && (
         <div className="max-w-3xl mx-auto px-6 pb-12">
-          <div className="text-[--color-muted] font-sans font-light text-sm leading-relaxed space-y-4 [&_p]:mb-0">
+          <div className="text-(--color-muted) font-sans font-light text-sm leading-relaxed space-y-4 [&_p]:mb-0">
             <PortableText value={localizedField(data, 'description', locale)} />
           </div>
         </div>
@@ -85,10 +85,10 @@ export default async function PaintingSeriesPage({ params }: { params: Promise<{
 
       {MISSING_SERIES.has(slug) && (
         <div className="max-w-3xl mx-auto px-6 pb-12">
-          <p className="border-l border-[--color-gold] pl-6 font-serif text-base md:text-lg font-light leading-relaxed text-[--color-charcoal]">
+          <p className="border-l border-(--color-gold) pl-6 font-serif text-base md:text-lg font-light leading-relaxed text-(--color-charcoal)">
             {t.rich('missingNotice', {
               link: (chunks) => (
-                <Link href="/contact" className="underline decoration-[--color-gold] underline-offset-4 hover:text-[--color-gold] transition-colors">
+                <Link href="/contact" className="underline decoration-(--color-gold) underline-offset-4 hover:text-(--color-gold) transition-colors">
                   {chunks}
                 </Link>
               ),
@@ -99,7 +99,7 @@ export default async function PaintingSeriesPage({ params }: { params: Promise<{
 
       {availableCount > 0 && (
         <div className="max-w-3xl mx-auto px-6 pb-10">
-          <p className="text-[10px] uppercase tracking-[0.25em] text-[--color-gold] font-sans font-light">
+          <p className="text-[10px] uppercase tracking-[0.25em] text-(--color-gold) font-sans font-light">
             {t('worksAvailable', { count: availableCount })}
           </p>
         </div>
@@ -124,7 +124,7 @@ export default async function PaintingSeriesPage({ params }: { params: Promise<{
               const scale = getScale(artwork.dimensions, maxDiag)
 
               const inner = (
-                <div className="relative overflow-hidden bg-[--color-gold-light] group-hover:opacity-95 transition-opacity duration-300">
+                <div className="relative overflow-hidden bg-(--color-gold-light) group-hover:opacity-95 transition-opacity duration-300">
                   {artwork.image ? (
                     <Image
                       src={urlFor(artwork.image).width(900).url()}
@@ -135,11 +135,11 @@ export default async function PaintingSeriesPage({ params }: { params: Promise<{
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     />
                   ) : (
-                    <div className="w-full aspect-[4/3] flex items-center justify-center text-[--color-muted] font-serif text-lg">
+                    <div className="w-full aspect-[4/3] flex items-center justify-center text-(--color-muted) font-serif text-lg">
                       {cleanTitle(artwork.title)}
                     </div>
                   )}
-                  <div className="absolute inset-0 bg-[--color-charcoal]/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
+                  <div className="absolute inset-0 bg-[#1C1C1C]/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
                     <p className="font-serif text-white text-lg leading-tight">{cleanTitle(artwork.title)}</p>
                     {((!artwork.hideDimensions && artwork.dimensions) || artwork.medium) && (
                       <p className="text-white/60 text-xs font-sans font-light mt-1.5">
@@ -148,7 +148,7 @@ export default async function PaintingSeriesPage({ params }: { params: Promise<{
                     )}
                     <div className="mt-3 flex items-center justify-between">
                       {artwork.available === true ? (
-                        <span className="text-[10px] uppercase tracking-[0.2em] text-[--color-gold] font-sans">{t('available')}</span>
+                        <span className="text-[10px] uppercase tracking-[0.2em] text-(--color-gold) font-sans">{t('available')}</span>
                       ) : artwork.available === false ? (
                         <span className="text-[10px] uppercase tracking-[0.2em] text-white/40 font-sans">{t(MISSING_SERIES.has(slug) ? 'missing' : 'notAvailable')}</span>
                       ) : null}
@@ -178,7 +178,7 @@ export default async function PaintingSeriesPage({ params }: { params: Promise<{
               const href = hasSlug ? `/art/paintings/${slug}/${artwork.slug.current}` : undefined
 
               const inner = (
-                <div className="relative overflow-hidden bg-[--color-gold-light] group-hover:opacity-95 transition-opacity duration-300">
+                <div className="relative overflow-hidden bg-(--color-gold-light) group-hover:opacity-95 transition-opacity duration-300">
                   {artwork.image ? (
                     <Image
                       src={urlFor(artwork.image).width(1400).url()}
@@ -189,11 +189,11 @@ export default async function PaintingSeriesPage({ params }: { params: Promise<{
                       sizes="100vw"
                     />
                   ) : (
-                    <div className="w-full aspect-[16/9] flex items-center justify-center text-[--color-muted] font-serif text-lg">
+                    <div className="w-full aspect-[16/9] flex items-center justify-center text-(--color-muted) font-serif text-lg">
                       {cleanTitle(artwork.title)}
                     </div>
                   )}
-                  <div className="absolute inset-0 bg-[--color-charcoal]/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
+                  <div className="absolute inset-0 bg-[#1C1C1C]/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
                     <p className="font-serif text-white text-2xl leading-tight">{cleanTitle(artwork.title)}</p>
                     {((!artwork.hideDimensions && artwork.dimensions) || artwork.medium) && (
                       <p className="text-white/60 text-sm font-sans font-light mt-2">
@@ -202,7 +202,7 @@ export default async function PaintingSeriesPage({ params }: { params: Promise<{
                     )}
                     <div className="mt-4 flex items-center justify-between">
                       {artwork.available === true ? (
-                        <span className="text-[11px] uppercase tracking-[0.2em] text-[--color-gold] font-sans">{t('available')}</span>
+                        <span className="text-[11px] uppercase tracking-[0.2em] text-(--color-gold) font-sans">{t('available')}</span>
                       ) : artwork.available === false ? (
                         <span className="text-[11px] uppercase tracking-[0.2em] text-white/40 font-sans">{t(MISSING_SERIES.has(slug) ? 'missing' : 'notAvailable')}</span>
                       ) : null}
@@ -241,15 +241,15 @@ export default async function PaintingSeriesPage({ params }: { params: Promise<{
                 <div key={gi}>
                   {group.subseries && (
                     <div className="flex items-center gap-4 my-12">
-                      <div className="flex-1 h-px bg-[--color-gold] opacity-30" />
-                      <p className="text-[10px] uppercase tracking-[0.3em] text-[--color-gold] font-sans font-light shrink-0">
+                      <div className="flex-1 h-px bg-(--color-gold) opacity-30" />
+                      <p className="text-[10px] uppercase tracking-[0.3em] text-(--color-gold) font-sans font-light shrink-0">
                         {group.subseries}
                       </p>
-                      <div className="flex-1 h-px bg-[--color-gold] opacity-30" />
+                      <div className="flex-1 h-px bg-(--color-gold) opacity-30" />
                     </div>
                   )}
                   {group.subseries && subseriesNotes[group.subseries] && (
-                    <p className="max-w-xl mx-auto -mt-6 mb-12 text-center font-serif italic text-sm font-light text-[--color-muted] leading-relaxed">
+                    <p className="max-w-xl mx-auto -mt-6 mb-12 text-center font-serif italic text-sm font-light text-(--color-muted) leading-relaxed">
                       {t(subseriesNotes[group.subseries])}
                     </p>
                   )}
@@ -269,20 +269,20 @@ export default async function PaintingSeriesPage({ params }: { params: Promise<{
             )
           })()
         ) : (
-          <p className="text-[--color-muted] font-sans font-light text-center py-32">{t('noArtworks')}</p>
+          <p className="text-(--color-muted) font-sans font-light text-center py-32">{t('noArtworks')}</p>
         )}
       </section>
 
       {/* Monograph quotations come after the paintings, so the works are seen first */}
       {note && (
-        <section className="border-t border-[--color-border] max-w-3xl mx-auto px-6 py-20">
+        <section className="border-t border-(--color-border) max-w-3xl mx-auto px-6 py-20">
           <figure>
             {/* Every paragraph is a verbatim quotation, so each carries its
                 own quotation marks in the message strings */}
-            <blockquote className="border-l border-[--color-gold] pl-6 space-y-4 font-serif text-base md:text-lg font-light leading-relaxed text-[--color-charcoal]">
+            <blockquote className="border-l border-(--color-gold) pl-6 space-y-4 font-serif text-base md:text-lg font-light leading-relaxed text-(--color-charcoal)">
               {note.map((para, i) => <p key={i}>{para}</p>)}
             </blockquote>
-            <figcaption className="mt-5 pl-6 text-xs font-sans font-light italic text-[--color-muted] leading-relaxed">
+            <figcaption className="mt-5 pl-6 text-xs font-sans font-light italic text-(--color-muted) leading-relaxed">
               {t(`${noteKey}_source`)}
               {t('noteTranslated') && (
                 <span className="block not-italic mt-1">{t('noteTranslated')}</span>
@@ -294,17 +294,17 @@ export default async function PaintingSeriesPage({ params }: { params: Promise<{
 
       {/* Behind the series — Lightcodes */}
       {slug === 'lightcodes-2021' && (
-        <section className="border-t border-[--color-border] max-w-5xl mx-auto px-6 py-20">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-[--color-gold] font-sans font-light mb-10">
+        <section className="border-t border-(--color-border) max-w-5xl mx-auto px-6 py-20">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-(--color-gold) font-sans font-light mb-10">
             {t('behindTheSeries')}
           </p>
 
           <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-12 lg:gap-16 mb-16">
             <div className="space-y-5">
-              <p className="font-sans font-light text-sm leading-relaxed text-[--color-charcoal]">
+              <p className="font-sans font-light text-sm leading-relaxed text-(--color-charcoal)">
                 {t('lightcodes_1')}
               </p>
-              <p className="font-sans font-light text-sm leading-relaxed text-[--color-charcoal]">
+              <p className="font-sans font-light text-sm leading-relaxed text-(--color-charcoal)">
                 {t('lightcodes_2')}
               </p>
             </div>
@@ -316,7 +316,7 @@ export default async function PaintingSeriesPage({ params }: { params: Promise<{
                 height={375}
                 className="w-full h-auto object-cover"
               />
-              <p className="text-[10px] uppercase tracking-[0.2em] font-sans text-[--color-muted] mt-3">{t('cap_stcatherine')}</p>
+              <p className="text-[10px] uppercase tracking-[0.2em] font-sans text-(--color-muted) mt-3">{t('cap_stcatherine')}</p>
             </div>
           </div>
 
@@ -329,7 +329,7 @@ export default async function PaintingSeriesPage({ params }: { params: Promise<{
                 height={525}
                 className="w-full h-full object-cover"
               />
-              <p className="text-[10px] uppercase tracking-[0.2em] font-sans text-[--color-muted] mt-3">{t('cap_pyramids')}</p>
+              <p className="text-[10px] uppercase tracking-[0.2em] font-sans text-(--color-muted) mt-3">{t('cap_pyramids')}</p>
             </div>
             <div>
               <Image
@@ -339,7 +339,7 @@ export default async function PaintingSeriesPage({ params }: { params: Promise<{
                 height={525}
                 className="w-full h-full object-cover"
               />
-              <p className="text-[10px] uppercase tracking-[0.2em] font-sans text-[--color-muted] mt-3">{t('cap_lafab')}</p>
+              <p className="text-[10px] uppercase tracking-[0.2em] font-sans text-(--color-muted) mt-3">{t('cap_lafab')}</p>
             </div>
           </div>
         </section>
@@ -347,24 +347,24 @@ export default async function PaintingSeriesPage({ params }: { params: Promise<{
 
       {/* Behind the series — Transforma */}
       {slug === 'transforma-2020' && (
-        <section className="border-t border-[--color-border] max-w-5xl mx-auto px-6 py-20">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-[--color-gold] font-sans font-light mb-10">
+        <section className="border-t border-(--color-border) max-w-5xl mx-auto px-6 py-20">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-(--color-gold) font-sans font-light mb-10">
             {t('behindTheSeries')}
           </p>
 
           <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-12 lg:gap-16">
             <div className="space-y-5">
-              <p className="font-sans font-light text-sm leading-relaxed text-[--color-charcoal]">
+              <p className="font-sans font-light text-sm leading-relaxed text-(--color-charcoal)">
                 {t('transforma_1')}
               </p>
               <div className="pt-4 space-y-3">
-                <p className="text-[10px] uppercase tracking-[0.2em] font-sans text-[--color-muted]">
+                <p className="text-[10px] uppercase tracking-[0.2em] font-sans text-(--color-muted)">
                   {t('transforma_ev1')}
                 </p>
-                <p className="text-[10px] uppercase tracking-[0.2em] font-sans text-[--color-muted]">
+                <p className="text-[10px] uppercase tracking-[0.2em] font-sans text-(--color-muted)">
                   {t('transforma_ev2')}
                 </p>
-                <p className="text-[10px] uppercase tracking-[0.2em] font-sans text-[--color-muted]">
+                <p className="text-[10px] uppercase tracking-[0.2em] font-sans text-(--color-muted)">
                   {t('transforma_ev3')}
                 </p>
               </div>

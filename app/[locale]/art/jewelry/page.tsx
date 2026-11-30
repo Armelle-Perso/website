@@ -42,10 +42,10 @@ export default async function JewelryPage({ params }: { params: Promise<{ locale
               <div key={col._id}>
                 <div className="mb-8">
                   <h2 className="font-serif text-3xl">{col.title}</h2>
-                  {col.subtitle && <p className="text-[--color-muted] font-sans mt-1">{col.subtitle}</p>}
-                  {col.collaborator && <p className="text-sm text-[--color-gold] font-sans mt-1">{t('collaborator', { name: col.collaborator })}</p>}
+                  {col.subtitle && <p className="text-(--color-muted) font-sans mt-1">{col.subtitle}</p>}
+                  {col.collaborator && <p className="text-sm text-(--color-gold) font-sans mt-1">{t('collaborator', { name: col.collaborator })}</p>}
                   {col.description && (
-                    <div className="mt-4 prose font-sans text-[--color-muted] max-w-2xl">
+                    <div className="mt-4 prose font-sans text-(--color-muted) max-w-2xl">
                       <PortableText value={col.description} />
                     </div>
                   )}
@@ -55,7 +55,7 @@ export default async function JewelryPage({ params }: { params: Promise<{ locale
             )
           })
         ) : (
-          <p className="text-[--color-muted] font-sans text-center py-20">{t('comingSoon')}</p>
+          <p className="text-(--color-muted) font-sans text-center py-20">{t('comingSoon')}</p>
         )}
       </section>
     </>

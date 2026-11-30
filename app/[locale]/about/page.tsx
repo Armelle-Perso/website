@@ -43,25 +43,25 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             </div>
           )}
           <div>
-            <p className="text-[10px] uppercase tracking-[0.3em] text-[--color-muted] font-sans font-light mb-4">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-(--color-muted) font-sans font-light mb-4">
               {t('subtitle')}
             </p>
-            <h1 className="font-serif text-5xl md:text-7xl font-light leading-[0.9] tracking-tight text-[--color-charcoal] mb-6">
+            <h1 className="font-serif text-5xl md:text-7xl font-light leading-[0.9] tracking-tight text-(--color-charcoal) mb-6">
               {t('title')}
             </h1>
-            <div className="w-8 h-px bg-[--color-gold] mb-6" />
+            <div className="w-8 h-px bg-(--color-gold) mb-6" />
             {(() => {
               const bio = localized(settings, 'bio', locale)
               return bio ? (
                 <div className="space-y-4">
                   {bio.split('\n\n').filter(Boolean).map((para: string, i: number) => (
-                    <p key={i} className="font-sans font-light text-sm leading-relaxed text-[--color-charcoal]">
+                    <p key={i} className="font-sans font-light text-sm leading-relaxed text-(--color-charcoal)">
                       {para}
                     </p>
                   ))}
                 </div>
               ) : (
-                <p className="font-sans font-light text-sm leading-relaxed text-[--color-muted]">
+                <p className="font-sans font-light text-sm leading-relaxed text-(--color-muted)">
                   {t('defaultBio')}
                 </p>
               )
@@ -76,23 +76,23 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <Link
             href="/consulting"
-            className="group block border border-[--color-border] p-8 hover:border-[--color-gold] transition-colors duration-300"
+            className="group block border border-(--color-border) p-8 hover:border-(--color-gold) transition-colors duration-300"
           >
-            <h3 className="font-serif text-2xl font-light text-[--color-charcoal] mb-2 group-hover:text-[--color-gold] transition-colors">
+            <h3 className="font-serif text-2xl font-light text-(--color-charcoal) mb-2 group-hover:text-(--color-gold) transition-colors">
               {t('facilitation')}
             </h3>
-            <span className="text-[10px] uppercase tracking-[0.2em] font-sans text-[--color-muted] group-hover:text-[--color-gold] transition-colors">
+            <span className="text-[10px] uppercase tracking-[0.2em] font-sans text-(--color-muted) group-hover:text-(--color-gold) transition-colors">
               {t('exploreConsulting')}
             </span>
           </Link>
           <Link
             href="/art"
-            className="group block border border-[--color-border] p-8 hover:border-[--color-gold] transition-colors duration-300"
+            className="group block border border-(--color-border) p-8 hover:border-(--color-gold) transition-colors duration-300"
           >
-            <h3 className="font-serif text-2xl font-light text-[--color-charcoal] mb-2 group-hover:text-[--color-gold] transition-colors">
+            <h3 className="font-serif text-2xl font-light text-(--color-charcoal) mb-2 group-hover:text-(--color-gold) transition-colors">
               {t('visualArt')}
             </h3>
-            <span className="text-[10px] uppercase tracking-[0.2em] font-sans text-[--color-muted] group-hover:text-[--color-gold] transition-colors">
+            <span className="text-[10px] uppercase tracking-[0.2em] font-sans text-(--color-muted) group-hover:text-(--color-gold) transition-colors">
               {t('exploreArt')}
             </span>
           </Link>

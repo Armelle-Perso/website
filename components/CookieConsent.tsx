@@ -52,24 +52,24 @@ export default function CookieConsent() {
   if (!visible) return null
 
   return (
-    <div ref={bannerRef} className="fixed bottom-0 left-0 right-0 z-50 border-t border-[--color-border]" style={{ backgroundColor: 'var(--color-cream)' }}>
+    <div ref={bannerRef} className="fixed bottom-0 left-0 right-0 z-50 border-t border-(--color-border)" style={{ backgroundColor: 'var(--color-cream)' }}>
       <div className="max-w-5xl mx-auto px-6 py-3 flex flex-col sm:flex-row items-start sm:items-center gap-3">
-        <p className="flex-1 text-xs font-sans font-light text-[--color-muted] leading-relaxed">
+        <p className="flex-1 text-xs font-sans font-light text-(--color-muted) leading-relaxed">
           {t('message')}{' '}
-          <Link href="/privacy" className="text-[--color-gold] hover:underline">
+          <Link href="/privacy" className="link-underline text-(--color-gold) hover:text-(--color-charcoal) transition-colors">
             {t('learnMore')}
           </Link>
         </p>
         <div className="flex gap-3 shrink-0">
           <button
             onClick={() => dismiss('declined')}
-            className="px-4 py-1.5 text-[10px] font-sans font-light tracking-wider uppercase text-[--color-muted] border border-[--color-border] rounded hover:border-[--color-charcoal] hover:text-[--color-charcoal] transition-colors"
+            className="px-4 py-1.5 text-[10px] font-sans font-light tracking-wider uppercase text-(--color-muted) border border-(--color-border) rounded transition-colors"
           >
             {t('decline')}
           </button>
           <button
             onClick={() => dismiss('accepted')}
-            className="px-4 py-1.5 text-[10px] font-sans font-light tracking-wider uppercase bg-[--color-charcoal] text-[--color-cream] rounded hover:bg-[--color-gold] transition-colors"
+            className="px-4 py-1.5 text-[10px] font-sans font-light tracking-wider uppercase bg-(--color-charcoal) text-(--color-cream) rounded"
           >
             {t('accept')}
           </button>

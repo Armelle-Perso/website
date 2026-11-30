@@ -26,7 +26,7 @@ export default function SwipeHint({ enabled }: { enabled: boolean }) {
     <p
       aria-hidden
       onTransitionEnd={() => setState('off')}
-      className={`lg:hidden mt-3 text-[11px] font-sans font-light tracking-[0.08em] text-[--color-muted] transition-opacity duration-1000 ${state === 'fading' ? 'opacity-0' : 'opacity-100'}`}
+      className={`lg:hidden mt-3 text-[11px] font-sans font-light tracking-[0.08em] text-(--color-muted) transition-opacity duration-1000 ${state === 'fading' ? 'opacity-0' : 'opacity-100'}`}
     >
       ‹&nbsp;&nbsp;{t('swipeHint')}&nbsp;&nbsp;›
     </p>

@@ -71,7 +71,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 max-w-3xl relative">
           <span
             aria-hidden
-            className="hidden md:block absolute left-1/2 top-2 bottom-2 w-px bg-[--color-gold]/30"
+            className="hidden md:block absolute left-1/2 top-2 bottom-2 w-px bg-(--color-gold)/30"
           />
           {cards.map((card) => (
             <Link
@@ -83,7 +83,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 {card.title}
                 <span
                   aria-hidden
-                  className="absolute left-1/2 -translate-x-1/2 bottom-0 h-px bg-[--color-gold] w-0 group-hover:w-full transition-all duration-500"
+                  className="absolute left-1/2 -translate-x-1/2 bottom-0 h-px bg-(--color-gold) w-0 group-hover:w-full transition-all duration-500"
                 />
               </h2>
               <p className="font-sans font-light text-xs text-[#6B6B6B] leading-snug max-w-xs mx-auto mt-2 mb-3">
@@ -91,7 +91,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </p>
               <span
                 aria-hidden
-                className="inline-block text-[--color-gold] text-base transition-transform duration-300 group-hover:translate-x-1.5"
+                className="inline-block text-(--color-gold) text-base transition-transform duration-300 group-hover:translate-x-1.5"
               >
                 →
               </span>
@@ -101,21 +101,21 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
         {/* ── Current / upcoming show, one quiet line (lib/home-show.ts) ── */}
         {showStatus && (
-          <Link href="/art/exhibitions/semillas-de-luz" className="group text-center text-[10px] uppercase tracking-[0.2em] font-sans font-light text-[#6B6B6B] hover:text-[--color-gold] transition-colors">
-            <span className="text-[--color-gold]">{t(showStatus === 'now' ? 'nowShowing' : 'upcomingShow')}</span>
+          <Link href="/art/exhibitions/semillas-de-luz" className="group text-center text-[10px] uppercase tracking-[0.2em] font-sans font-light text-[#6B6B6B] hover:text-(--color-gold) transition-colors">
+            <span className="text-(--color-gold)">{t(showStatus === 'now' ? 'nowShowing' : 'upcomingShow')}</span>
             {' · '}<span className="font-serif normal-case italic tracking-normal text-sm text-[#1C1C1C]">{HOME_SHOW.title}</span>
             {' · '}{HOME_SHOW.venue}{' · '}{HOME_SHOW.date[locale] || HOME_SHOW.date.en}
-            <span className="inline-block ml-2 text-[--color-gold] transition-transform duration-300 group-hover:translate-x-1">→</span>
+            <span className="inline-block ml-2 text-(--color-gold) transition-transform duration-300 group-hover:translate-x-1">→</span>
           </Link>
         )}
 
         {/* ── Quiet text links ── */}
         <div className="w-full max-w-md grid grid-cols-[1fr_auto_1fr] items-center gap-x-5 text-[10px] uppercase tracking-[0.2em] font-sans font-light text-[#6B6B6B]">
-          <Link href="/about" className="hover:text-[--color-gold] transition-colors justify-self-end">
+          <Link href="/about" className="hover:text-(--color-gold) transition-colors justify-self-end">
             {t('aboutMe')}
           </Link>
-          <span className="text-[--color-gold]/40 justify-self-center">◆</span>
-          <Link href="/contact" className="hover:text-[--color-gold] transition-colors justify-self-start">
+          <span className="text-(--color-gold)/40 justify-self-center">◆</span>
+          <Link href="/contact" className="hover:text-(--color-gold) transition-colors justify-self-start">
             {t('getInTouch')}
           </Link>
         </div>

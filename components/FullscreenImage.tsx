@@ -171,7 +171,7 @@ export default function FullscreenImage({ slides, index, children, hrefs }: Full
   }, [hrefs, index, router])
 
   const zoomed = view.s > 1
-  const btn = 'flex items-center justify-center h-8 min-w-8 px-1.5 text-[--color-muted] hover:text-[--color-gold] transition-colors disabled:opacity-30 disabled:hover:text-[--color-muted]'
+  const btn = 'flex items-center justify-center h-8 min-w-8 px-1.5 text-(--color-muted) hover:text-(--color-gold) transition-colors disabled:opacity-30 disabled:hover:text-(--color-muted)'
 
   return (
     <>

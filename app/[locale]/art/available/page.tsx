@@ -79,7 +79,7 @@ export default async function AvailablePaintingsPage({ params }: { params: Promi
           <>
             <p className="text-sm">
               {t('prices')}{' '}
-              <Link href="/contact" className="text-[--color-gold] hover:underline">{t('pricesLink')}</Link>{' '}
+              <Link href="/contact" className="link-underline text-(--color-gold) hover:text-(--color-charcoal) transition-colors">{t('pricesLink')}</Link>{' '}
               {t('pricesEnd')}
             </p>
           </>
@@ -89,7 +89,7 @@ export default async function AvailablePaintingsPage({ params }: { params: Promi
       <section className="max-w-7xl mx-auto px-6 pb-32 pt-8">
         {allAvailable.length > 0 ? (
           <>
-            <p className="text-[10px] uppercase tracking-[0.3em] font-sans text-[--color-gold] font-light mb-8">
+            <p className="text-[10px] uppercase tracking-[0.3em] font-sans text-(--color-gold) font-light mb-8">
               {t('worksAvailable', { count: allAvailable.length })}
             </p>
 
@@ -112,7 +112,7 @@ export default async function AvailablePaintingsPage({ params }: { params: Promi
                   <div key={`${artwork.seriesSlug}-${artwork.slug.current}`} className="break-inside-avoid">
                     <div style={scale !== null && scale < 1 ? { maxWidth: `${Math.round(scale * 100)}%`, margin: '0 auto' } : undefined}>
                     <Link href={href} className="group block">
-                      <div className="relative overflow-hidden bg-[--color-gold-light]">
+                      <div className="relative overflow-hidden bg-(--color-gold-light)">
                         {artwork.image ? (
                           <Image
                             src={urlFor(artwork.image).width(900).url()}
@@ -123,12 +123,12 @@ export default async function AvailablePaintingsPage({ params }: { params: Promi
                             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           />
                         ) : (
-                          <div className="aspect-[4/3] flex items-center justify-center text-[--color-muted] font-serif text-lg">
+                          <div className="aspect-[4/3] flex items-center justify-center text-(--color-muted) font-serif text-lg">
                             {cleanTitle(artwork.title)}
                           </div>
                         )}
-                        <div className="absolute inset-0 bg-[--color-charcoal]/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
-                          <span className="text-[10px] uppercase tracking-[0.2em] text-[--color-gold] font-sans mb-2">
+                        <div className="absolute inset-0 bg-[#1C1C1C]/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
+                          <span className="text-[10px] uppercase tracking-[0.2em] text-(--color-gold) font-sans mb-2">
                             {t('availableInquire')}
                           </span>
                           <p className="font-serif text-white text-lg leading-tight">{cleanTitle(artwork.title)}</p>
@@ -140,21 +140,21 @@ export default async function AvailablePaintingsPage({ params }: { params: Promi
                         </div>
                       </div>
                       <div className="pt-4 pb-1">
-                        <p className="font-serif text-base font-light group-hover:text-[--color-muted] transition-colors duration-300">
+                        <p className="font-serif text-base font-light group-hover:text-(--color-muted) transition-colors duration-300">
                           {cleanTitle(artwork.title)}
                         </p>
                         <div className="flex items-baseline justify-between mt-1 gap-4">
-                          <p className="text-[10px] uppercase tracking-[0.15em] font-sans text-[--color-muted] font-light">
+                          <p className="text-[10px] uppercase tracking-[0.15em] font-sans text-(--color-muted) font-light">
                             {artwork.seriesTitle}{artwork.seriesYear && artwork.seriesYear !== artwork.seriesTitle && !/^\d{4}/.test(artwork.seriesTitle) ? ` · ${artwork.seriesYear}` : ''}
                           </p>
                           {artwork.dimensions && !artwork.hideDimensions && (
-                            <p className="text-[10px] font-sans text-[--color-muted] font-light shrink-0">
+                            <p className="text-[10px] font-sans text-(--color-muted) font-light shrink-0">
                               {artwork.dimensions}
                             </p>
                           )}
                         </div>
                         {medium && (
-                          <p className="text-[10px] font-sans text-[--color-muted] font-light mt-0.5 italic">
+                          <p className="text-[10px] font-sans text-(--color-muted) font-light mt-0.5 italic">
                             {medium}
                           </p>
                         )}
@@ -172,7 +172,7 @@ export default async function AvailablePaintingsPage({ params }: { params: Promi
                 return (
                   <div key={`${artwork.seriesSlug}-${artwork.slug.current}`} className="my-12">
                     <Link href={href} className="group block">
-                      <div className="relative overflow-hidden bg-[--color-gold-light] group-hover:opacity-95 transition-opacity duration-300">
+                      <div className="relative overflow-hidden bg-(--color-gold-light) group-hover:opacity-95 transition-opacity duration-300">
                         {artwork.image ? (
                           <Image
                             src={urlFor(artwork.image).width(1400).url()}
@@ -183,12 +183,12 @@ export default async function AvailablePaintingsPage({ params }: { params: Promi
                             sizes="100vw"
                           />
                         ) : (
-                          <div className="w-full aspect-[16/9] flex items-center justify-center text-[--color-muted] font-serif text-lg">
+                          <div className="w-full aspect-[16/9] flex items-center justify-center text-(--color-muted) font-serif text-lg">
                             {cleanTitle(artwork.title)}
                           </div>
                         )}
-                        <div className="absolute inset-0 bg-[--color-charcoal]/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
-                          <span className="text-[11px] uppercase tracking-[0.2em] text-[--color-gold] font-sans mb-2">
+                        <div className="absolute inset-0 bg-[#1C1C1C]/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
+                          <span className="text-[11px] uppercase tracking-[0.2em] text-(--color-gold) font-sans mb-2">
                             {t('availableInquire')}
                           </span>
                           <p className="font-serif text-white text-2xl leading-tight">{cleanTitle(artwork.title)}</p>
@@ -200,10 +200,10 @@ export default async function AvailablePaintingsPage({ params }: { params: Promi
                         </div>
                       </div>
                       <div className="pt-4 pb-1">
-                        <p className="font-serif text-lg font-light group-hover:text-[--color-muted] transition-colors duration-300">
+                        <p className="font-serif text-lg font-light group-hover:text-(--color-muted) transition-colors duration-300">
                           {cleanTitle(artwork.title)}
                         </p>
-                        <p className="text-[10px] uppercase tracking-[0.15em] font-sans text-[--color-muted] font-light mt-1">
+                        <p className="text-[10px] uppercase tracking-[0.15em] font-sans text-(--color-muted) font-light mt-1">
                           {artwork.seriesTitle}{artwork.seriesYear && artwork.seriesYear !== artwork.seriesTitle && !/^\d{4}/.test(artwork.seriesTitle) ? ` · ${artwork.seriesYear}` : ''}
                         </p>
                       </div>
@@ -230,11 +230,11 @@ export default async function AvailablePaintingsPage({ params }: { params: Promi
             })()}
 
             {/* Closing CTA */}
-            <div className="mt-24 border-t border-[--color-border] pt-16 max-w-xl">
+            <div className="mt-24 border-t border-(--color-border) pt-16 max-w-xl">
               <p className="font-serif text-xl font-light mb-6">
                 {t('interestedTitle')}
               </p>
-              <p className="text-sm font-sans font-light text-[--color-muted] leading-relaxed mb-10">
+              <p className="text-sm font-sans font-light text-(--color-muted) leading-relaxed mb-10">
                 {t('interestedDesc')}
               </p>
               <Link
@@ -246,8 +246,8 @@ export default async function AvailablePaintingsPage({ params }: { params: Promi
             </div>
           </>
         ) : (
-          <p className="text-[--color-muted] font-sans font-light text-center py-32">
-            {t('noneAvailable')} <Link href="/contact" className="border-b border-[--color-border]">{t('noneAvailableLink')}</Link>.
+          <p className="text-(--color-muted) font-sans font-light text-center py-32">
+            {t('noneAvailable')} <Link href="/contact" className="border-b border-(--color-border)">{t('noneAvailableLink')}</Link>.
           </p>
         )}
       </section>

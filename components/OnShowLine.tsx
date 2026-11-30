@@ -17,10 +17,10 @@ export default function OnShowLine({ artworkSlug, locale }: { artworkSlug: strin
   if (!show) return null
   const tx = show.text[locale as keyof typeof show.text] || show.text.en
   return (
-    <p className="mt-5 font-sans text-sm font-light leading-relaxed text-[--color-charcoal]">
+    <p className="mt-5 font-sans text-sm font-light leading-relaxed text-(--color-charcoal)">
       {tx.before}
       <a href={show.url} target="_blank" rel="noopener noreferrer"
-        className="text-[--color-gold] underline decoration-[--color-gold] underline-offset-4 hover:text-[--color-charcoal] transition-colors">
+        className="text-(--color-gold) underline decoration-(--color-gold) underline-offset-4 hover:text-(--color-charcoal) transition-colors">
         {show.venue}
       </a>
       {tx.after}

@@ -7,10 +7,10 @@ export default async function AvailableWorksLink({ className = '' }: { className
   const t = await getTranslations('creativePath')
   return (
     <Link href="/art/available" className={`group inline-flex items-baseline gap-3 ${className}`}>
-      <span className="font-serif text-2xl font-light text-[--color-charcoal] group-hover:text-[--color-muted] transition-colors duration-300">
+      <span className="font-serif text-2xl font-light text-(--color-charcoal) group-hover:text-(--color-muted) transition-colors duration-300">
         {t('seeAvailable').replace(' →', '')}
       </span>
-      <span className="text-xs tracking-widest text-[--color-gold] transition-transform duration-300 group-hover:translate-x-1.5">→</span>
+      <span className="text-xs tracking-widest text-(--color-gold) transition-transform duration-300 group-hover:translate-x-1.5">→</span>
     </Link>
   )
 }

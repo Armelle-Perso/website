@@ -63,25 +63,25 @@ export default async function ArtPage({ params }: { params: Promise<{ locale: st
               className="w-full h-auto max-h-[calc(100svh-7rem)] object-contain"
               priority
             />
-            <p className="text-[10px] uppercase tracking-[0.25em] font-sans text-[--color-muted] mt-3 text-right">
-              Photo by <a href="https://www.paolaguigou.com/" target="_blank" rel="noopener noreferrer" className="hover:text-[--color-charcoal] transition-colors duration-300">Paola Guigou</a>, 2014
+            <p className="text-[10px] uppercase tracking-[0.25em] font-sans text-(--color-muted) mt-3 text-right">
+              Photo by <a href="https://www.paolaguigou.com/" target="_blank" rel="noopener noreferrer" className="hover:text-(--color-charcoal) transition-colors duration-300">Paola Guigou</a>, 2014
             </p>
           </div>
           <div>
-            <p className="text-[10px] uppercase tracking-[0.3em] text-[--color-muted] font-sans font-light mb-4">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-(--color-muted) font-sans font-light mb-4">
               {t('subtitle')}
             </p>
-            <h1 className="font-serif text-6xl md:text-8xl font-light leading-[0.9] tracking-tight text-[--color-charcoal] mb-6">
+            <h1 className="font-serif text-6xl md:text-8xl font-light leading-[0.9] tracking-tight text-(--color-charcoal) mb-6">
               {t('title')}
             </h1>
-            <div className="w-8 h-px bg-[--color-gold] mb-6" />
+            <div className="w-8 h-px bg-(--color-gold) mb-6" />
             {/* two paragraphs: the painting, then 'Self-taught painter…' (her ask, 25 Nov 2026) */}
             {(() => {
               const d = t('description')
               const cut = d.search(/Self-taught|Peintre autodidacte|Pintora autodidacta/)
               const parts = cut > 0 ? [d.slice(0, cut).trim(), d.slice(cut)] : [d]
               return parts.map((p, i) => (
-                <p key={i} className={`text-sm text-[--color-muted] font-sans font-light leading-relaxed max-w-md text-justify hyphens-auto ${i ? 'mt-4' : ''}`}>
+                <p key={i} className={`text-sm text-(--color-muted) font-sans font-light leading-relaxed max-w-md text-justify hyphens-auto ${i ? 'mt-4' : ''}`}>
                   {p}
                 </p>
               ))
@@ -93,10 +93,10 @@ export default async function ArtPage({ params }: { params: Promise<{ locale: st
               ].map((l, i) => (
                 <Reveal key={l.href} delay={500 + i * 500}>
                 <Link href={l.href} className="group inline-flex items-baseline gap-3">
-                  <span className="font-serif text-2xl font-light text-[--color-charcoal] group-hover:text-[--color-muted] transition-colors duration-300">
+                  <span className="font-serif text-2xl font-light text-(--color-charcoal) group-hover:text-(--color-muted) transition-colors duration-300">
                     {l.label}
                   </span>
-                  <span className="text-xs tracking-widest text-[--color-gold] transition-transform duration-300 group-hover:translate-x-1.5">→</span>
+                  <span className="text-xs tracking-widest text-(--color-gold) transition-transform duration-300 group-hover:translate-x-1.5">→</span>
                 </Link>
                 </Reveal>
               ))}
@@ -128,14 +128,14 @@ export default async function ArtPage({ params }: { params: Promise<{ locale: st
             <Reveal key={section.href} delay={i * 350}>
             <Link href={section.href} className="group block">
               <div className="flex items-baseline justify-between gap-4 mb-4">
-                <h2 className="font-serif text-lg font-light leading-tight whitespace-nowrap text-[--color-charcoal] group-hover:text-[--color-muted] transition-colors duration-300">
+                <h2 className="font-serif text-lg font-light leading-tight whitespace-nowrap text-(--color-charcoal) group-hover:text-(--color-muted) transition-colors duration-300">
                   {section.label}
                 </h2>
-                <span className="text-xs tracking-widest text-[--color-gold] transition-transform duration-300 group-hover:translate-x-1.5">
+                <span className="text-xs tracking-widest text-(--color-gold) transition-transform duration-300 group-hover:translate-x-1.5">
                   →
                 </span>
               </div>
-              <div className="relative overflow-hidden bg-[--color-gold-light] aspect-square">
+              <div className="relative overflow-hidden bg-(--color-gold-light) aspect-square">
                 {section.image || section.fallbackSrc ? (
                   <Image
                     src={section.image
@@ -149,7 +149,7 @@ export default async function ArtPage({ params }: { params: Promise<{ locale: st
                     sizes="(max-width: 1024px) 50vw, 220px"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-[--color-muted] font-serif text-2xl">
+                  <div className="w-full h-full flex items-center justify-center text-(--color-muted) font-serif text-2xl">
                     {section.label}
                   </div>
                 )}

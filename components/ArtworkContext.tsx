@@ -68,7 +68,7 @@ export function ContextualSwitch(props: Both<ReactNode>) {
 function Counter({ count }: { count: CountData | null }) {
   if (!count || count.total <= 1) return null
   return (
-    <span className="text-[10px] font-sans text-[--color-border] tabular-nums shrink-0">
+    <span className="text-[10px] font-sans text-(--color-border) tabular-nums shrink-0">
       {count.current} / {count.total}
     </span>
   )

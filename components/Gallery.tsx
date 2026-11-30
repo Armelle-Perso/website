@@ -42,7 +42,7 @@ export default function Gallery({ images, columns = 3 }: GalleryProps) {
             className="block w-full break-inside-avoid group cursor-zoom-in"
             aria-label={img.title || `View image ${i + 1}`}
           >
-            <div className="relative overflow-hidden bg-[--color-gold-light]">
+            <div className="relative overflow-hidden bg-(--color-gold-light)">
               <Image
                 src={img.src}
                 alt={img.title || ''}
@@ -52,7 +52,7 @@ export default function Gallery({ images, columns = 3 }: GalleryProps) {
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               />
               {img.title && (
-                <div className="absolute inset-0 bg-[--color-charcoal]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                <div className="absolute inset-0 bg-[#1C1C1C]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
                   <div className="text-white text-left">
                     <p className="font-serif text-lg">{img.title}</p>
                     {img.description && (

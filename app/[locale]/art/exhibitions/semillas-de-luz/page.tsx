@@ -54,17 +54,17 @@ export default async function SemillasDeLuzPage({ params }: { params: Promise<{ 
   const { locale } = await params
   setRequestLocale(locale)
   const t = T[locale] || T.en
-  const label = 'text-[10px] uppercase tracking-[0.25em] font-sans text-[--color-gold] mb-1'
-  const btn = 'inline-flex items-center gap-2 border border-[--color-border] px-5 py-3 text-xs uppercase tracking-[0.18em] font-sans text-[--color-charcoal] hover:border-[--color-gold] hover:text-[--color-gold] transition-colors'
+  const label = 'text-[10px] uppercase tracking-[0.25em] font-sans text-(--color-gold) mb-1'
+  const btn = 'inline-flex items-center gap-2 border border-(--color-border) px-5 py-3 text-xs uppercase tracking-[0.18em] font-sans text-(--color-charcoal) hover:border-(--color-gold) hover:text-(--color-gold) transition-colors'
   return (
     <section className="max-w-6xl mx-auto px-6 pt-12 pb-24 md:pt-16">
       <div className="grid grid-cols-1 md:grid-cols-[1fr_1.1fr] gap-10 md:gap-x-16 md:gap-y-0 items-start">
         <div className="md:col-start-1 md:row-start-1">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-[--color-muted] font-sans font-light mb-6">{t.kind} · Armelle Boussidan</p>
-          <h1 className="font-serif text-5xl md:text-7xl font-light leading-[0.9] tracking-tight text-[--color-charcoal] mb-8">Semillas de luz</h1>
-          <div className="w-12 h-px bg-[--color-gold] mb-8" />
-          <div className="space-y-5 font-sans text-sm text-[--color-charcoal]">
-            <div><p className={label}>{t.opening}</p><p className="font-serif text-2xl font-light">{t.openingDate}</p><p className="mt-1 text-xs uppercase tracking-[0.18em] text-[--color-muted]">{t.free}</p></div>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-(--color-muted) font-sans font-light mb-6">{t.kind} · Armelle Boussidan</p>
+          <h1 className="font-serif text-5xl md:text-7xl font-light leading-[0.9] tracking-tight text-(--color-charcoal) mb-8">Semillas de luz</h1>
+          <div className="w-12 h-px bg-(--color-gold) mb-8" />
+          <div className="space-y-5 font-sans text-sm text-(--color-charcoal)">
+            <div><p className={label}>{t.opening}</p><p className="font-serif text-2xl font-light">{t.openingDate}</p><p className="mt-1 text-xs uppercase tracking-[0.18em] text-(--color-muted)">{t.free}</p></div>
             <div><p className={label}>{t.place}</p><p>Batx Santa Catalina · Carrer de Despuig 63, Palma</p></div>
             <div><p className={label}>{t.hours}</p><p>{t.hoursText}</p></div>
           </div>
@@ -73,11 +73,11 @@ export default async function SemillasDeLuzPage({ params }: { params: Promise<{ 
             <a href={BATX} target="_blank" rel="noopener noreferrer" className={btn}>Batx <span aria-hidden>↗</span></a>
             <a href={COMODO} target="_blank" rel="noopener noreferrer" className={btn}>Cómodo&amp;Co <span aria-hidden>↗</span></a>
           </div>
-          <p className="mt-6 text-xs font-sans text-[--color-muted]">
+          <p className="mt-6 text-xs font-sans text-(--color-muted)">
             {t.calendar}{locale === 'fr' ? ' :' : ':'}{' '}
-            <a href={GCAL} target="_blank" rel="noopener noreferrer" className="text-[--color-gold] hover:underline">Google Calendar</a>
+            <a href={GCAL} target="_blank" rel="noopener noreferrer" className="link-underline text-(--color-gold) hover:text-(--color-charcoal) transition-colors">Google Calendar</a>
             {' · '}
-            <a href={ICS} download className="text-[--color-gold] hover:underline">{t.other}</a>
+            <a href={ICS} download className="link-underline text-(--color-gold) hover:text-(--color-charcoal) transition-colors">{t.other}</a>
           </p>
         </div>
         <Image src="/images/exhibitions/semillas-de-luz-flyer.jpg" alt={t.flyerAlt} width={1080} height={1350}
@@ -87,11 +87,11 @@ export default async function SemillasDeLuzPage({ params }: { params: Promise<{ 
           {/* Small map of Santa Catalina (OpenStreetMap, pin on Batx, harbour and cathedral); opens Google Maps */}
           <a href={MAPS} target="_blank" rel="noopener noreferrer" className="block md:mt-8 max-w-[320px] group">
             <Image src="/images/exhibitions/semillas-de-luz-plano.jpg" alt={t.mapAlt} width={1305} height={846}
-              className="w-full h-auto border border-[--color-border] group-hover:border-[--color-gold] transition-colors" sizes="320px" />
+              className="w-full h-auto border border-(--color-border) group-hover:border-(--color-gold) transition-colors" sizes="320px" />
           </a>
           <Link href="/art" className="group inline-flex items-baseline gap-3 mt-10">
-            <span className="font-serif text-2xl font-light text-[--color-charcoal] group-hover:text-[--color-muted] transition-colors duration-300">{t.artist}</span>
-            <span className="text-xs tracking-widest text-[--color-gold] transition-transform duration-300 group-hover:translate-x-1.5">→</span>
+            <span className="font-serif text-2xl font-light text-(--color-charcoal) group-hover:text-(--color-muted) transition-colors duration-300">{t.artist}</span>
+            <span className="text-xs tracking-widest text-(--color-gold) transition-transform duration-300 group-hover:translate-x-1.5">→</span>
           </Link>
         </div>
       </div>

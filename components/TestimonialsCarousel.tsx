@@ -35,11 +35,11 @@ export default function TestimonialsCarousel({
 
   return (
     <section
-      className="mb-28 pb-28 border-b border-[--color-border]"
+      className="mb-28 pb-28 border-b border-(--color-border)"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <p className="text-[10px] uppercase tracking-[0.3em] text-[--color-gold] font-sans font-light mb-10">
+      <p className="text-[10px] uppercase tracking-[0.3em] text-(--color-gold) font-sans font-light mb-10">
         {title}
       </p>
 
@@ -57,16 +57,16 @@ export default function TestimonialsCarousel({
         )}
         <div className="relative flex-1 max-w-4xl text-center min-h-[11rem] flex flex-col items-center justify-center">
           <figure key={index} style={{ animation: 'testimonialFade 0.6s ease' }} className="space-y-5">
-            <blockquote className="font-serif text-base md:text-lg font-light leading-relaxed text-[--color-charcoal]">
+            <blockquote className="font-serif text-base md:text-lg font-light leading-relaxed text-(--color-charcoal)">
               “<LinkM33 text={current.quote} />”
             </blockquote>
             <figcaption className="space-y-1">
-              <span className="block text-[11px] uppercase tracking-[0.15em] text-[--color-muted] font-sans font-light">
+              <span className="block text-[11px] uppercase tracking-[0.15em] text-(--color-muted) font-sans font-light">
                 {current.name}
                 {current.role ? <>, <LinkM33 text={current.role} /></> : ''}
               </span>
               {current.translatedFrom && (
-                <span className="block text-[10px] tracking-[0.1em] text-[--color-muted] font-sans font-light italic opacity-70">
+                <span className="block text-[10px] tracking-[0.1em] text-(--color-muted) font-sans font-light italic opacity-70">
                   {current.translatedFrom}
                 </span>
               )}
@@ -95,8 +95,8 @@ export default function TestimonialsCarousel({
               aria-label={`Show testimonial ${i + 1} of ${count}`}
               className={`h-1.5 rounded-full transition-all ${
                 i === index
-                  ? 'w-6 bg-[--color-gold]'
-                  : 'w-1.5 bg-[--color-border] hover:bg-[--color-muted]'
+                  ? 'w-6 bg-(--color-gold)'
+                  : 'w-1.5 bg-(--color-border) hover:bg-(--color-muted)'
               }`}
             />
           ))}

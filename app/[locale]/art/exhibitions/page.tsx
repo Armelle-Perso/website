@@ -133,7 +133,7 @@ export default async function ExhibitionsPage({ params }: { params: Promise<{ lo
       <section className="max-w-5xl mx-auto px-6 -mt-6 pb-16">
         {upcoming.length > 0 && (
           <div className="mb-16">
-            <h2 className="font-serif text-3xl mb-8 pb-4 border-b border-[--color-border]">{t('upcoming')}</h2>
+            <h2 className="font-serif text-3xl mb-8 pb-4 border-b border-(--color-border)">{t('upcoming')}</h2>
             <div className="space-y-8">
               {upcoming.map((ex: any) => <ExhibitionItem key={ex._id} ex={ex} locale={locale} moreInfo={t('moreInfo')} catalogue={ex._id === CATALOGUE_EXHIBITION_ID ? catalogue : null} />)}
             </div>
@@ -142,7 +142,7 @@ export default async function ExhibitionsPage({ params }: { params: Promise<{ lo
 
         {past.length > 0 && (
           <div>
-            <h2 className="font-serif text-3xl mb-8 pb-4 border-b border-[--color-border]">{t('past')}</h2>
+            <h2 className="font-serif text-3xl mb-8 pb-4 border-b border-(--color-border)">{t('past')}</h2>
             <div className="space-y-8">
               {past.map((ex: any) => <ExhibitionItem key={ex._id} ex={ex} locale={locale} moreInfo={t('moreInfo')} catalogue={ex._id === CATALOGUE_EXHIBITION_ID ? catalogue : null} />)}
             </div>
@@ -150,7 +150,7 @@ export default async function ExhibitionsPage({ params }: { params: Promise<{ lo
         )}
 
         {!exhibitions?.length && (
-          <p className="text-[--color-muted] font-sans text-center py-20">{t('comingSoon')}</p>
+          <p className="text-(--color-muted) font-sans text-center py-20">{t('comingSoon')}</p>
         )}
 
         <AvailableWorksLink className="mt-20" />
@@ -171,27 +171,27 @@ function ExhibitionItem({ ex, locale, moreInfo, catalogue }: { ex: any; locale: 
     : null
 
   return (
-    <div className="flex flex-col sm:flex-row gap-6 pb-8 border-b border-[--color-border] last:border-0">
+    <div className="flex flex-col sm:flex-row gap-6 pb-8 border-b border-(--color-border) last:border-0">
       {dateStr && (
-        <div className="sm:w-32 shrink-0 text-sm font-sans text-[--color-muted]">{dateStr}</div>
+        <div className="sm:w-32 shrink-0 text-sm font-sans text-(--color-muted)">{dateStr}</div>
       )}
       <div className="flex-1">
         <div className="flex flex-wrap items-start gap-3 mb-2">
           <h3 className="font-serif text-xl">
             {ex.pageUrl ? (
-              <Link href={ex.pageUrl} className="underline underline-offset-4 decoration-[--color-gold] hover:text-[--color-gold] transition-colors">{ex.title} <span className="text-sm text-[--color-gold]">→</span></Link>
+              <Link href={ex.pageUrl} className="underline underline-offset-4 decoration-(--color-gold) hover:text-(--color-gold) transition-colors">{ex.title} <span className="text-sm text-(--color-gold)">→</span></Link>
             ) : <LinkM33 text={ex.title} />}
           </h3>
           {ex.type && (
-            <span className="text-xs border border-[--color-gold] text-[--color-gold] px-2 py-0.5 font-sans">{ex.type}</span>
+            <span className="text-xs border border-(--color-gold) text-(--color-gold) px-2 py-0.5 font-sans">{ex.type}</span>
           )}
         </div>
         {(ex.venue || ex.city) && (
-          <p className="text-sm text-[--color-muted] font-sans mb-3">
+          <p className="text-sm text-(--color-muted) font-sans mb-3">
             {ex.venueUrl && ex.venue ? (
               <>
                 <a href={ex.venueUrl} target="_blank" rel="noopener noreferrer"
-                  className="underline underline-offset-4 decoration-[--color-gold] hover:text-[--color-charcoal] transition-colors">
+                  className="underline underline-offset-4 decoration-(--color-gold) hover:text-(--color-charcoal) transition-colors">
                   {ex.venue}
                 </a>
                 {ex.city && <> · {ex.city}</>}
@@ -202,20 +202,20 @@ function ExhibitionItem({ ex, locale, moreInfo, catalogue }: { ex: any; locale: 
           </p>
         )}
         {ex.description && (
-          <div className="prose prose-sm font-sans text-[--color-muted]">
+          <div className="prose prose-sm font-sans text-(--color-muted)">
             <PortableText value={ex.description} components={{ marks: { link: ({ value, children }: any) => (
-              <a href={value?.href} target="_blank" rel="noopener noreferrer" className="text-[--color-gold] hover:text-[--color-charcoal] transition-colors">{children}</a>
+              <a href={value?.href} target="_blank" rel="noopener noreferrer" className="link-underline text-(--color-gold) hover:text-(--color-charcoal) transition-colors">{children}</a>
             ) } }} />
           </div>
         )}
         {ex.collaborators?.length > 0 && (
-          <p className="text-sm text-[--color-muted] font-sans mt-2">
+          <p className="text-sm text-(--color-muted) font-sans mt-2">
             {WITH_L[locale] || WITH_L.en}{' '}
             {ex.collaborators.map((c: any, i: number) => (
               <span key={c._key || i}>
                 {i > 0 && ', '}
                 {c.url ? (
-                  <a href={c.url} target="_blank" rel="noopener noreferrer" className="text-[--color-gold] hover:text-[--color-charcoal] transition-colors">
+                  <a href={c.url} target="_blank" rel="noopener noreferrer" className="link-underline text-(--color-gold) hover:text-(--color-charcoal) transition-colors">
                     {c.name}
                   </a>
                 ) : c.name}
@@ -224,13 +224,13 @@ function ExhibitionItem({ ex, locale, moreInfo, catalogue }: { ex: any; locale: 
           </p>
         )}
         {catalogue && (
-          <p className="mt-3 text-xs font-sans font-light italic text-[--color-muted] leading-relaxed">
+          <p className="mt-3 text-xs font-sans font-light italic text-(--color-muted) leading-relaxed">
             {catalogue.source}
           </p>
         )}
         {ex.link && (
           <a href={ex.link} target="_blank" rel="noopener noreferrer"
-            className="inline-block mt-3 text-xs underline underline-offset-4 text-[--color-gold] hover:text-[--color-charcoal] transition-colors">
+            className="inline-block mt-3 text-xs underline underline-offset-4 text-(--color-gold) hover:text-(--color-charcoal) transition-colors">
             {moreInfo}
           </a>
         )}
