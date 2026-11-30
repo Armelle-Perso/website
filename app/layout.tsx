@@ -55,6 +55,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   jobTitle: ['Painter', 'Visual artist', 'Linguist', 'Freelance consultant', 'Facilitator', 'Project manager'],
                   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Université Lumière Lyon 2' },
                   knowsLanguage: ['fr', 'en', 'es'],
+                  // Portrait by Paola Guigou (2021, photo 14, same shoot as the About page), for search results (her choice, 30 Nov 2026)
+                  image: {
+                    '@type': 'ImageObject',
+                    url: 'https://www.armelleboussidan.com/images/armelle-boussidan-portrait-paola-guigou.jpg',
+                    width: 1200,
+                    height: 1800,
+                    creditText: 'Paola Guigou',
+                    copyrightNotice: '© Paola Guigou',
+                  },
                   sameAs: [
                     'https://www.instagram.com/armelle.boussidan/',
                     'https://scholar.google.com/citations?user=4iaCI6cAAAAJ',
