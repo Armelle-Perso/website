@@ -52,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   '@id': 'https://www.armelleboussidan.com/#person',
                   name: 'Armelle Boussidan',
                   url: 'https://www.armelleboussidan.com',
-                  jobTitle: ['Painter', 'Linguist', 'Freelance consultant', 'Facilitator', 'Project manager'],
+                  jobTitle: ['Painter', 'Visual artist', 'Linguist', 'Freelance consultant', 'Facilitator', 'Project manager'],
                   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Université de Lyon' },
                   knowsLanguage: ['fr', 'en', 'es'],
                   sameAs: [
