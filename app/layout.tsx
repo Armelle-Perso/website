@@ -52,10 +52,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   '@id': 'https://www.armelleboussidan.com/#person',
                   name: 'Armelle Boussidan',
                   url: 'https://www.armelleboussidan.com',
-                  jobTitle: ['Painter', 'Consultant'],
+                  jobTitle: ['Painter', 'Linguist', 'Freelance consultant', 'Facilitator', 'Project manager'],
                   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Université de Lyon' },
                   knowsLanguage: ['fr', 'en', 'es'],
-                  sameAs: ['https://www.instagram.com/armelle.boussidan/'],
+                  sameAs: [
+                    'https://www.instagram.com/armelle.boussidan/',
+                    'https://scholar.google.com/citations?user=4iaCI6cAAAAJ',
+                  ],
                 },
                 {
                   '@type': 'WebSite',
