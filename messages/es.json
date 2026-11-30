@@ -318,6 +318,7 @@
     "title": "Publicaciones",
     "subtitle": "Trabajo académico",
     "intro": "Mi investigación se sitúa en la confluencia de la lingüística, la semántica computacional y las ciencias cognitivas.",
+    "fullTextHint": "Haz clic en un artículo para acceder al texto completo.",
     "publications": "Publicaciones",
     "comingSoon": "Publicaciones próximamente.",
     "withCoAuthors": "Con {coAuthors}",

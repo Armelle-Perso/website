@@ -22,8 +22,34 @@ export default async function PublicationsPage({ params }: { params: Promise<{ l
 
   const research = await safeFetch<any[]>(researchQuery)
 
+  // Structured data for search engines: every publication title, by Armelle
+  // Boussidan, on this page, so a search for an article title can land here (30 Nov 2026)
+  const pageUrl = `https://www.armelleboussidan.com${locale === 'en' ? '' : `/${locale}`}/consulting/publications`
+  const publicationsLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Publications — Armelle Boussidan',
+    url: pageUrl,
+    about: { '@id': 'https://www.armelleboussidan.com/#person' },
+    hasPart: (research || []).map((item: any) => ({
+      '@type': 'ScholarlyArticle',
+      headline: item.title,
+      name: item.title,
+      author: [
+        { '@type': 'Person', '@id': 'https://www.armelleboussidan.com/#person', name: 'Armelle Boussidan' },
+        ...(item.coAuthors ? String(item.coAuthors).split(/,| and | et | y /).map((n: string) => n.trim()).filter(Boolean).map((name: string) => ({ '@type': 'Person', name })) : []),
+      ],
+      ...(item.year ? { datePublished: String(item.year) } : {}),
+      ...(item.publication ? { isPartOf: { '@type': 'Periodical', name: item.publication } } : {}),
+      ...(item.language ? { inLanguage: item.language } : {}),
+      ...(item.link ? { sameAs: item.link } : {}),
+      mainEntityOfPage: pageUrl,
+    })),
+  }
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(publicationsLd) }} />
       <PageHeader
         title={t('title')}
         subtitle={t('subtitle')}
@@ -32,6 +58,8 @@ export default async function PublicationsPage({ params }: { params: Promise<{ l
       <div className="max-w-7xl mx-auto px-6 pb-24">
         <p className="font-sans font-light text-sm text-(--color-muted) leading-relaxed max-w-2xl mb-16">
           {t('intro')}
+          <br />
+          {t('fullTextHint')}
         </p>
         <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-16 lg:gap-20">
 

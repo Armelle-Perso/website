@@ -185,8 +185,26 @@ export default async function ArtworkPage({
   const fate = fateNotes[`${seriesSlug}/${artworkSlug}`]
   const catalogueNote = noteKey ? t(noteKey).split('\n\n') : null
 
+  // Structured data for search engines: this page describes one painting by
+  // Armelle Boussidan (30 Nov 2026). No prices, at her request.
+  const pageUrl = `https://www.armelleboussidan.com${locale === 'en' ? '' : `/${locale}`}/art/paintings/${seriesSlug}/${artworkSlug}`
+  const artworkLd = {
+    '@context': 'https://schema.org',
+    '@type': 'VisualArtwork',
+    name: cleanTitle(artwork.title),
+    url: pageUrl,
+    creator: { '@type': 'Person', '@id': 'https://www.armelleboussidan.com/#person', name: 'Armelle Boussidan' },
+    artform: 'Painting',
+    ...(medium ? { artMedium: medium } : {}),
+    ...(artwork.year || seriesYear ? { dateCreated: String(artwork.year || seriesYear) } : {}),
+    ...(!artwork.hideDimensions && artwork.dimensions ? { size: artwork.dimensions } : {}),
+    ...(artwork.image ? { image: urlFor(artwork.image).width(1200).quality(85).url() } : {}),
+    isPartOf: { '@type': 'CreativeWorkSeries', name: artwork.subseries || seriesTitle },
+  }
+
   return (
     <main className="min-h-screen">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(artworkLd) }} />
       {/* Floating side navigation */}
       <ContextualArtworkNav series={seriesNav} available={availableNav} />
 

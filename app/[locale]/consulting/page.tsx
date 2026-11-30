@@ -143,8 +143,28 @@ export default async function ConsultingPage({ params }: { params: Promise<{ loc
     translatedFrom: loc !== item.originalLang ? translatedFromLabels[item.originalLang] : null,
   }))
 
+  // Structured data for search engines: her consulting services (30 Nov 2026)
+  const servicesLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: 'Armelle Boussidan — Consulting',
+    url: `https://www.armelleboussidan.com${locale === 'en' ? '' : `/${locale}`}/consulting`,
+    description: t('tagline'),
+    founder: { '@id': 'https://www.armelleboussidan.com/#person' },
+    availableLanguage: ['English', 'French', 'Spanish'],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: t('servicesTitle'),
+      itemListElement: [t('consultantTitle'), t('interpreterTitle'), t('writerTitle')].map((name) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name },
+      })),
+    },
+  }
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesLd) }} />
       {/* Hero — word cloud + intro, fits one screen */}
       <section className="min-h-[calc(100svh-3.5rem)] flex items-center">
         <div className="max-w-7xl mx-auto px-6 py-12 w-full grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-10 lg:gap-16 items-center">

@@ -21,7 +21,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.armelleboussidan.com'),
   title: { default: 'Armelle Boussidan', template: '%s | Armelle Boussidan' },
-  description: 'Artist and consultant based in Strasbourg. Paintings, jewelry, multimedia, translation and facilitation.',
+  description: 'Artist and consultant. Paintings, jewelry, multimedia, translation and facilitation.',
   icons: {
     icon: '/icon.svg',
   },
@@ -53,11 +53,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   name: 'Armelle Boussidan',
                   url: 'https://www.armelleboussidan.com',
                   jobTitle: ['Painter', 'Visual artist', 'Linguist', 'Freelance consultant', 'Facilitator', 'Project manager'],
-                  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Université de Lyon' },
+                  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Université Lumière Lyon 2' },
                   knowsLanguage: ['fr', 'en', 'es'],
                   sameAs: [
                     'https://www.instagram.com/armelle.boussidan/',
                     'https://scholar.google.com/citations?user=4iaCI6cAAAAJ',
+                    'https://www.wikidata.org/wiki/Q142342581',
                   ],
                 },
                 {
