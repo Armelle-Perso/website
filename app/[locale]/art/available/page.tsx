@@ -67,6 +67,11 @@ export default async function AvailablePaintingsPage({ params }: { params: Promi
   // list; Diemptation (round, kept in Dahab, hard to ship) goes to the end.
   const rank = (slug: string) => (AVAILABLE_FIRST.includes(slug) ? -1 : AVAILABLE_LAST.includes(slug) ? 1 : 0)
   allAvailable.sort((a, b) => rank(a.slug.current) - rank(b.slug.current))
+  // Per Armelle (1 Dec 2026): Fragmented Realities, not Untitled (Diffraction),
+  // at the top of its column, so the two swap places on this page.
+  const iU = allAvailable.findIndex(a => a.seriesSlug === 'diffraction-2022-2023' && a.slug.current === 'untitled')
+  const iF = allAvailable.findIndex(a => a.slug.current === 'fragmented-realities')
+  if (iU >= 0 && iF >= 0) [allAvailable[iU], allAvailable[iF]] = [allAvailable[iF], allAvailable[iU]]
 
   return (
     <>
