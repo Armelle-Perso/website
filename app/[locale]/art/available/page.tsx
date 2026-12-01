@@ -67,14 +67,14 @@ export default async function AvailablePaintingsPage({ params }: { params: Promi
   // list; Diemptation (round, kept in Dahab, hard to ship) goes to the end.
   const rank = (slug: string) => (AVAILABLE_FIRST.includes(slug) ? -1 : AVAILABLE_LAST.includes(slug) ? 1 : 0)
   allAvailable.sort((a, b) => rank(a.slug.current) - rank(b.slug.current))
-  // Per Armelle (1 Dec 2026): Untitled (Diffraction) must not open a column;
-  // it moves to the end of the Diffraction works, after Back in Town.
+  // Per Armelle (1 Dec 2026): Untitled (Diffraction) must not open a column
+  // (the masonry columns put whatever sits at the break at the top), so it
+  // goes in the middle of a column, after Flowers for Hathor.
   const iU = allAvailable.findIndex(a => a.seriesSlug === 'diffraction-2022-2023' && a.slug.current === 'untitled')
   if (iU >= 0) {
     const [u] = allAvailable.splice(iU, 1)
-    let last = -1
-    allAvailable.forEach((a, i) => { if (a.seriesSlug === 'diffraction-2022-2023') last = i })
-    allAvailable.splice(last + 1, 0, u)
+    const iH = allAvailable.findIndex(a => a.slug.current === 'flowers-for-hathor')
+    allAvailable.splice(iH >= 0 ? iH + 1 : allAvailable.length, 0, u)
   }
 
   return (
