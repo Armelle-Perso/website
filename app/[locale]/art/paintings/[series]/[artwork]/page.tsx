@@ -346,9 +346,6 @@ export default async function ArtworkPage({
               >
                 {artwork.subseries || seriesTitle}
               </Link>
-              {seriesYear && (
-                <span className="text-(--color-muted) font-sans text-xs ml-3">— {seriesYear}</span>
-              )}
             </div>
           </div>
         </div>
