@@ -11,7 +11,7 @@ import { translateMedium } from '@/lib/medium'
 import { PortableText } from 'next-sanity'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { localizedField } from '@/sanity/lib/localize'
-import { getMaxDiagonal, getScale } from '@/lib/dimensions'
+import { getMaxDiagonal, getMaxSide, getCardScale } from '@/lib/dimensions'
 import { MISSING_SERIES } from '@/lib/missing-series'
 import { ogFromSanity } from '@/lib/og'
 
@@ -112,6 +112,7 @@ export default async function PaintingSeriesPage({ params }: { params: Promise<{
             const regular = artworks.filter((a: any) => !a.featured)
             const featured = artworks.filter((a: any) => a.featured)
             const maxDiag = getMaxDiagonal(regular.map((a: any) => a.dimensions))
+              const maxSide = getMaxSide(regular.map((a: any) => a.dimensions))
 
             // Find the index of the first featured artwork to split regular ones around it
             const featIdx = artworks.findIndex((a: any) => a.featured)
@@ -121,7 +122,7 @@ export default async function PaintingSeriesPage({ params }: { params: Promise<{
             const renderCard = (artwork: any, i: number) => {
               const hasSlug = artwork.slug?.current
               const href = hasSlug ? `/art/paintings/${slug}/${artwork.slug.current}` : undefined
-              const scale = getScale(artwork.dimensions, maxDiag)
+              const scale = getCardScale(artwork.dimensions, maxDiag, maxSide, (artwork.image?.asset?._ref) as string | undefined)
 
               const inner = (
                 <div className="relative overflow-hidden bg-(--color-gold-light) group-hover:opacity-95 transition-opacity duration-300">

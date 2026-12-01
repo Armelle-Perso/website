@@ -8,7 +8,7 @@ import { urlFor } from '@/sanity/lib/image'
 import { availablePaintingsQuery } from '@/sanity/lib/queries'
 import PageHeader from '@/components/PageHeader'
 import { cleanTitle } from '@/lib/title'
-import { getMaxDiagonal, getScale } from '@/lib/dimensions'
+import { getMaxDiagonal, getMaxSide, getCardScale } from '@/lib/dimensions'
 
 const AVAILABLE_FIRST = ['anthesis']
 const AVAILABLE_LAST = ['diemptation']
@@ -97,6 +97,7 @@ export default async function AvailablePaintingsPage({ params }: { params: Promi
               const regular = allAvailable.filter(a => !a.featured)
               const featured = allAvailable.filter(a => a.featured)
               const maxDiag = getMaxDiagonal(regular.map(a => a.dimensions))
+              const maxSide = getMaxSide(regular.map(a => a.dimensions))
 
               // Place featured artwork in the middle
               const featIdx = allAvailable.findIndex(a => a.featured)
@@ -106,7 +107,7 @@ export default async function AvailablePaintingsPage({ params }: { params: Promi
               const renderCard = (artwork: typeof allAvailable[number], i: number) => {
                 const medium = translateMedium(artwork.medium || artwork.seriesMedium, locale)
                 const href = `/art/paintings/${artwork.seriesSlug}/${artwork.slug.current}?from=available`
-                const scale = getScale(artwork.dimensions, maxDiag)
+                const scale = getCardScale(artwork.dimensions, maxDiag, maxSide, (artwork.image?.asset?._ref) as string | undefined)
 
                 return (
                   <div key={`${artwork.seriesSlug}-${artwork.slug.current}`} className="break-inside-avoid">

@@ -44,3 +44,37 @@ export function getScale(
   // sqrt mapping: 0.4 base + 0.6 * sqrt(ratio), then penalize extreme ratios
   return (0.4 + 0.6 * Math.sqrt(diag / maxDiag)) * aspectPenalty
 }
+
+/** Longest real side (cm) across a list of dimension strings. */
+export function getMaxSide(dimensionsList: (string | undefined | null)[]): number {
+  let max = 0
+  for (const d of dimensionsList) {
+    const dims = parseDimensions(d)
+    if (dims) max = Math.max(max, dims.h, dims.w)
+  }
+  return max
+}
+
+/**
+ * Width fraction for a card. Same as getScale, except for tall narrow photos
+ * (height > 1.5 × width, e.g. Rewiring, Letting Go, Deep Dive): shrinking the
+ * width alone left them very tall, so their displayed HEIGHT follows their
+ * longest real side instead. The photo shape comes from the Sanity asset id
+ * (image-<hash>-<w>x<h>-jpg).
+ */
+export function getCardScale(
+  dimensions: string | undefined | null,
+  maxDiag: number,
+  maxSide: number,
+  imageRef: string | undefined | null
+): number | null {
+  const s = getScale(dimensions, maxDiag)
+  if (s === null) return null
+  const m = imageRef?.match(/-(\d+)x(\d+)-/)
+  const dims = parseDimensions(dimensions)
+  if (!m || !dims || maxSide === 0) return s
+  const ratio = Number(m[2]) / Number(m[1])
+  if (ratio <= 1.5) return s
+  const sideScale = 0.4 + 0.6 * Math.sqrt(Math.max(dims.h, dims.w) / maxSide)
+  return Math.min(s, sideScale / ratio)
+}
