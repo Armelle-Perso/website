@@ -48,7 +48,7 @@ export default function TestimonialsCarousel({
           <button
             onClick={() => go(index - 1)}
             aria-label="Previous testimonial"
-            className="shrink-0 text-[--color-muted] hover:text-[--color-gold] transition-colors"
+            className="shrink-0 text-[--color-muted] hover:text-(--color-gold) transition-colors"
           >
             <svg className="w-6 h-6 md:w-8 md:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 19l-7-7 7-7" />
@@ -77,7 +77,7 @@ export default function TestimonialsCarousel({
           <button
             onClick={() => go(index + 1)}
             aria-label="Next testimonial"
-            className="shrink-0 text-[--color-muted] hover:text-[--color-gold] transition-colors"
+            className="shrink-0 text-[--color-muted] hover:text-(--color-gold) transition-colors"
           >
             <svg className="w-6 h-6 md:w-8 md:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 5l7 7-7 7" />

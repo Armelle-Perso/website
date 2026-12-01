@@ -37,7 +37,7 @@ export default function LanguageSwitcher() {
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-1.5 text-[11px] font-sans font-light tracking-[0.18em] uppercase text-[--color-muted] hover:text-[--color-charcoal] transition-colors duration-300"
+        className="flex items-center gap-1.5 text-[11px] font-sans font-light tracking-[0.18em] uppercase text-[--color-muted] hover:text-(--color-charcoal) transition-colors duration-300"
         aria-label="Change language"
       >
         {/* Globe icon */}
@@ -56,7 +56,7 @@ export default function LanguageSwitcher() {
               <li key={l}>
                 <button
                   onClick={() => switchLocale(l)}
-                  className={`flex items-center gap-3 w-full text-left px-4 py-3 text-[11px] tracking-[0.12em] font-sans font-light hover:bg-[--color-gold-light] transition-colors duration-150 ${l === locale ? 'text-[--color-gold]' : 'text-[--color-charcoal]'}`}
+                  className={`flex items-center gap-3 w-full text-left px-4 py-3 text-[11px] tracking-[0.12em] font-sans font-light hover:bg-(--color-gold-light) transition-colors duration-150 ${l === locale ? 'text-[--color-gold]' : 'text-[--color-charcoal]'}`}
                 >
                   <span className="text-base leading-none">{cfg.flag}</span>
                   <span>{cfg.label}</span>

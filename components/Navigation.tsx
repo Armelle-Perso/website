@@ -67,7 +67,7 @@ export default function Navigation() {
                     <li key={child.href}>
                       <Link
                         href={child.href}
-                        className={`block px-5 py-3 text-[11px] tracking-[0.15em] uppercase font-light hover:bg-[--color-gold-light] transition-colors duration-150 ${pathname === child.href ? 'text-[--color-gold]' : ''}`}
+                        className={`block px-5 py-3 text-[11px] tracking-[0.15em] uppercase font-light hover:bg-(--color-gold-light) transition-colors duration-150 ${pathname === child.href ? 'text-[--color-gold]' : ''}`}
                       >
                         {child.label}
                       </Link>
@@ -75,7 +75,7 @@ export default function Navigation() {
                         <Link
                           key={s.href}
                           href={s.href}
-                          className={`block pl-9 pr-5 py-2.5 text-[10px] tracking-[0.15em] uppercase font-light text-[--color-muted] hover:bg-[--color-gold-light] hover:text-[--color-charcoal] transition-colors duration-150 ${pathname === s.href ? 'text-[--color-gold]' : ''}`}
+                          className={`block pl-9 pr-5 py-2.5 text-[10px] tracking-[0.15em] uppercase font-light text-[--color-muted] hover:bg-(--color-gold-light) hover:text-(--color-charcoal) transition-colors duration-150 ${pathname === s.href ? 'text-[--color-gold]' : ''}`}
                         >
                           {s.label}
                         </Link>
@@ -164,7 +164,7 @@ export default function Navigation() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="block py-3 text-[11px] font-sans font-light tracking-[0.18em] uppercase border-b border-[--color-border] hover:text-[--color-gold] transition-colors"
+                    className="block py-3 text-[11px] font-sans font-light tracking-[0.18em] uppercase border-b border-[--color-border] hover:text-(--color-gold) transition-colors"
                     onClick={() => setMobileOpen(false)}
                   >
                     {link.label}

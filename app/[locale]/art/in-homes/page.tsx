@@ -90,7 +90,7 @@ export default async function CollectorsPage({ params }: { params: Promise<{ loc
           </p>
           <Link
             href="/contact"
-            className="text-[11px] uppercase tracking-[0.2em] font-sans text-[--color-charcoal] border-b border-[--color-charcoal] pb-0.5 hover:text-[--color-gold] hover:border-[--color-gold] transition-colors duration-300"
+            className="text-[11px] uppercase tracking-[0.2em] font-sans text-[--color-charcoal] border-b border-[--color-charcoal] pb-0.5 hover:text-(--color-gold) hover:border-(--color-gold) transition-colors duration-300"
           >
             {t('sendSelfie')}
           </Link>

@@ -166,7 +166,7 @@ export default function ContactForm() {
                 <button
                   type="submit"
                   disabled={status === 'sending'}
-                  className="text-[11px] uppercase tracking-[0.2em] font-sans text-[--color-charcoal] border-b border-[--color-charcoal] pb-0.5 hover:text-[--color-gold] hover:border-[--color-gold] transition-colors duration-300 disabled:opacity-40"
+                  className="text-[11px] uppercase tracking-[0.2em] font-sans text-[--color-charcoal] border-b border-[--color-charcoal] pb-0.5 hover:text-(--color-gold) hover:border-(--color-gold) transition-colors duration-300 disabled:opacity-40"
                 >
                   {status === 'sending' ? t('sending') : t('send')}
                 </button>

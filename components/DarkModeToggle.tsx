@@ -32,7 +32,7 @@ export default function DarkModeToggle() {
     <button
       onClick={toggle}
       aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-      className="relative w-8 h-8 flex items-center justify-center text-[--color-muted] hover:text-[--color-gold] transition-colors duration-300"
+      className="relative w-8 h-8 flex items-center justify-center text-[--color-muted] hover:text-(--color-gold) transition-colors duration-300"
     >
       {/* Sun */}
       <svg

@@ -303,7 +303,7 @@ export default async function ArtworkPage({
                   </p>
                   <Link
                     href={`/contact?work=${encodeURIComponent(cleanTitle(artwork.title))}&series=${encodeURIComponent(artwork.subseries || seriesTitle)}`}
-                    className="inline-block text-[11px] uppercase tracking-[0.2em] font-sans text-[--color-charcoal] border-b border-[--color-charcoal] pb-0.5 hover:text-[--color-gold] hover:border-[--color-gold] transition-colors duration-300"
+                    className="inline-block text-[11px] uppercase tracking-[0.2em] font-sans text-[--color-charcoal] border-b border-[--color-charcoal] pb-0.5 hover:text-(--color-gold) hover:border-(--color-gold) transition-colors duration-300"
                   >
                     {t('inquireAbout')}
                   </Link>
@@ -316,7 +316,7 @@ export default async function ArtworkPage({
               ) : (
                 <Link
                   href="/contact"
-                  className="inline-block text-[11px] uppercase tracking-[0.2em] font-sans text-[--color-muted] border-b border-[--color-muted] pb-0.5 hover:text-[--color-charcoal] hover:border-[--color-charcoal] transition-colors duration-300"
+                  className="inline-block text-[11px] uppercase tracking-[0.2em] font-sans text-[--color-charcoal] border-b border-[--color-charcoal] pb-0.5 hover:text-(--color-gold) hover:border-(--color-gold) transition-colors duration-300"
                 >
                   Inquire →
                 </Link>

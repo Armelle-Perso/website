@@ -45,7 +45,7 @@ export default async function PaintingsPage({ params }: { params: Promise<{ loca
         <p className="max-w-2xl text-sm text-(--color-muted) font-sans font-light leading-relaxed">
           {t('materials')}
         </p>
-        <Link href="/art/creative-path" className="inline-block mt-5 font-serif text-xl md:text-2xl font-light text-[--color-charcoal] border-b border-[--color-gold] pb-1 hover:text-[--color-gold] transition-colors duration-300">
+        <Link href="/art/creative-path" className="inline-block mt-5 font-serif text-xl md:text-2xl font-light text-[--color-charcoal] border-b border-[--color-gold] pb-1 hover:text-(--color-gold) transition-colors duration-300">
           {t('creativePathLink')}
         </Link>
       </div>
