@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   // dev only: lets her phone on the home Wi-Fi load the local test site
   allowedDevOrigins: ['192.168.18.28'],
   images: {
+    // Sanity images resized by Sanity's CDN, not Vercel (free-tier quota, 1 Dec 2026)
+    loader: 'custom',
+    loaderFile: './lib/image-loader.ts',
     remotePatterns: [
       {
         protocol: 'https',
