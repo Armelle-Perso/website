@@ -248,13 +248,6 @@ export default async function ArtworkPage({
 
           {/* Details */}
           <div className="lg:sticky lg:top-28">
-            {/* series years, unless the Year field below already says the same */}
-            {seriesYear && String(seriesYear).trim() !== String(artwork.year || seriesYear).trim() && (
-              <p className="text-[10px] uppercase tracking-[0.3em] text-(--color-gold) font-sans font-light mb-6">
-                {seriesYear}
-              </p>
-            )}
-
             <h1 className="font-serif text-4xl md:text-5xl font-light leading-[0.95] tracking-tight text-(--color-charcoal) mb-8">
               {cleanTitle(artwork.title)}
             </h1>
