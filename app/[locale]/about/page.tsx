@@ -61,7 +61,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                   ))}
                 </div>
               ) : (
-                <p className="font-sans font-light text-sm leading-relaxed text-(--color-muted)">
+                <p className="font-sans font-light text-sm leading-relaxed text-(--color-charcoal)">
                   {t('defaultBio')}
                 </p>
               )

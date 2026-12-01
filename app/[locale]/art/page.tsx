@@ -82,7 +82,7 @@ export default async function ArtPage({ params }: { params: Promise<{ locale: st
               const cut = d.search(/Self-taught|Peintre autodidacte|Pintora autodidacta/)
               const parts = cut > 0 ? [d.slice(0, cut).trim(), d.slice(cut)] : [d]
               return parts.map((p, i) => (
-                <p key={i} className={`text-sm text-(--color-muted) font-sans font-light leading-relaxed max-w-md text-justify hyphens-auto ${i ? 'mt-4' : ''}`}>
+                <p key={i} className={`text-sm text-(--color-charcoal) font-sans font-light leading-relaxed max-w-md text-justify hyphens-auto ${i ? 'mt-4' : ''}`}>
                   {p}
                 </p>
               ))
