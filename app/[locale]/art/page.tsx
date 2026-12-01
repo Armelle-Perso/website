@@ -17,7 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations('art')
   return {
     title: t('title'),
-    description: t('description'),
+    // Short text for Google results (her choice, 1 Dec 2026); the long intro stays on the page
+    description: t('metaDescription'),
   }
 }
 

@@ -24,13 +24,20 @@ export async function POST(request: Request) {
       .filter((line) => line !== null)
       .join('\n')
 
-    await resend.emails.send({
+    // Resend reports failures in its result instead of throwing: check it, so
+    // a visitor never sees "sent" when nothing reached her inbox (1 Dec 2026)
+    const { error } = await resend.emails.send({
       from: 'Contact Form <onboarding@resend.dev>',
       to: 'aboussidan@gmail.com',
       replyTo: email,
       subject: `Contact: ${subject || 'New message'} — ${name}`,
       text: textBody,
     })
+
+    if (error) {
+      console.error('Contact form error (Resend):', error)
+      return NextResponse.json({ error: 'Failed to send message' }, { status: 500 })
+    }
 
     return NextResponse.json({ success: true })
   } catch (err) {
