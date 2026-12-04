@@ -25,9 +25,9 @@ const typeOverrides: Record<string, string> = {
 // The gallery's name is always written "Le point Fort".
 const TYPE_L: Record<string, Record<string, string>> = {
   fr: { 'Solo Exhibition': 'Exposition personnelle', 'Group Exhibition': 'Exposition collective', 'Group Exhibitions': 'Expositions collectives',
-    'Duo Exhibition': 'Exposition en duo', 'Art Fair': "Salon d'art", Charity: 'Caritatif', Residency: 'Résidence', 'Solo café show': 'Exposition personnelle en café' },
+    'Duo Exhibition': 'Exposition en duo', 'Art Fair': "Salon d'art", Charity: 'Caritatif', Residency: 'Résidence', 'Solo show': 'Exposition personnelle' },
   es: { 'Solo Exhibition': 'Exposición individual', 'Group Exhibition': 'Exposición colectiva', 'Group Exhibitions': 'Exposiciones colectivas',
-    'Duo Exhibition': 'Exposición a dúo', 'Art Fair': 'Feria de arte', Charity: 'Benéfico', Residency: 'Residencia', 'Solo café show': 'Exposición individual en café' },
+    'Duo Exhibition': 'Exposición a dúo', 'Art Fair': 'Feria de arte', Charity: 'Benéfico', Residency: 'Residencia', 'Solo show': 'Exposición individual' },
 }
 const COUNTRY_L: Record<string, [RegExp, string][]> = {
   fr: [[/\bSpain\b/, 'Espagne'], [/\bCyprus\b/, 'Chypre'], [/\bUK\b/, 'Royaume-Uni'], [/^Sevilla\b/, 'Séville']],
@@ -99,7 +99,7 @@ const extraPast = (locale: string) => [
     startDate: '2019-08-03' },
 ]
 const extraUpcoming = (locale: string) => [
-  { _id: 'batx-2026', title: 'Semillas de luz', type: 'Solo café show', venue: 'Batx Santa Catalina', city: 'Palma de Mallorca, Spain',
+  { _id: 'batx-2026', title: 'Semillas de luz', type: 'Solo show', venue: 'Batx Santa Catalina', city: 'Palma de Mallorca, Spain',
     startDate: '2026-12-03', endDate: '2027' /* year only: no fixed end date, up in 2027 */, upcoming: true, venueUrl: 'https://batxcafe.com/', pageUrl: '/art/exhibitions/semillas-de-luz', description: block(BATX_TEXT[locale] || BATX_TEXT.en) },
 ]
 
