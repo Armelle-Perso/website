@@ -119,6 +119,9 @@ export default async function ExhibitionsPage({ params }: { params: Promise<{ lo
 
   const exhibitions = await safeFetch<any[]>(exhibitionsQuery)
   const upcoming = [...extraUpcoming(locale), ...(exhibitions?.filter((e: any) => e.upcoming) || [])].map((e: any) => localizeEx(e, locale))
+  // Heading says "Current" once every show listed here has opened, "Upcoming & Current" before
+  const today = new Date().toISOString().slice(0, 10)
+  const allOpen = upcoming.every((e: any) => e.startDate && String(e.startDate) <= today)
   const past = [...(exhibitions?.filter((e: any) => !e.upcoming) || []), ...extraPast(locale)]
     .sort((a: any, b: any) => String(b.startDate || '').localeCompare(String(a.startDate || '')))
     .map((e: any) => localizeEx(e, locale))
@@ -133,7 +136,7 @@ export default async function ExhibitionsPage({ params }: { params: Promise<{ lo
       <section className="max-w-5xl mx-auto px-6 -mt-6 pb-16">
         {upcoming.length > 0 && (
           <div className="mb-16">
-            <h2 className="font-serif text-3xl mb-8 pb-4 border-b border-(--color-border)">{t('upcoming')}</h2>
+            <h2 className="font-serif text-3xl mb-8 pb-4 border-b border-(--color-border)">{allOpen ? t('current') : t('upcoming')}</h2>
             <div className="space-y-8">
               {upcoming.map((ex: any) => <ExhibitionItem key={ex._id} ex={ex} locale={locale} moreInfo={t('moreInfo')} catalogue={ex._id === CATALOGUE_EXHIBITION_ID ? catalogue : null} />)}
             </div>
