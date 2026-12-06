@@ -63,6 +63,9 @@ const nextConfig: NextConfig = {
       { source: '/serotinia.', destination: '/es/art/paintings/serotiny-2025-2026', permanent: false },
       // Short link for the QR code on the Semillas de luz flyer (Batx, Dec 2026): Spanish page by default
       { source: '/semillas', destination: '/es/art/exhibitions/semillas-de-luz', permanent: false },
+      // Address guessed without hyphens (404 seen in Vercel, Dec 2026)
+      { source: '/art/semillasdeluz', destination: '/art/exhibitions/semillas-de-luz', permanent: true },
+      { source: '/:locale(en|fr|es)/art/semillasdeluz', destination: '/:locale/art/exhibitions/semillas-de-luz', permanent: true },
       // The jewellery page is no longer linked (Nov 2026); old links land on Art
       { source: '/art/jewelry', destination: '/art', permanent: true },
       { source: '/:locale(en|fr|es)/art/jewelry', destination: '/:locale/art', permanent: true },
