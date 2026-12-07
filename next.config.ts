@@ -39,7 +39,8 @@ const nextConfig: NextConfig = {
       // Nov 2026: these three pages moved from /art/paintings/... to /art/... (old links, Google, printed QR codes keep working)
       { source: '/art/paintings/creative-path', destination: '/art/creative-path', permanent: true },
       { source: '/:locale(en|fr|es)/art/paintings/creative-path', destination: '/:locale/art/creative-path', permanent: true },
-      { source: '/art/paintings/available', destination: '/art/available', permanent: true },
+      // Also the QR code on the Batx price tags (Dec 2026): tagged so GA4 shows "price-tag / qr" as the source
+      { source: '/art/paintings/available', destination: '/art/available?utm_source=price-tag&utm_medium=qr&utm_campaign=batx', permanent: true },
       { source: '/:locale(en|fr|es)/art/paintings/available', destination: '/:locale/art/available', permanent: true },
       { source: '/art/paintings/people', destination: '/art/in-homes', permanent: true },
       { source: '/shop', destination: '/art/shop', permanent: true },
