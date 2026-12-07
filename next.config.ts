@@ -63,7 +63,8 @@ const nextConfig: NextConfig = {
       { source: '/serotinie.', destination: '/fr/art/paintings/serotiny-2025-2026', permanent: false },
       { source: '/serotinia.', destination: '/es/art/paintings/serotiny-2025-2026', permanent: false },
       // Short link for the QR code on the Semillas de luz flyer (Batx, Dec 2026): Spanish page by default
-      { source: '/semillas', destination: '/es/art/exhibitions/semillas-de-luz', permanent: false },
+      // tagged so GA4 shows "flyer / qr" as the source (Dec 2026)
+      { source: '/semillas', destination: '/es/art/exhibitions/semillas-de-luz?utm_source=flyer&utm_medium=qr&utm_campaign=batx', permanent: false },
       // Address guessed without hyphens (404 seen in Vercel, Dec 2026)
       { source: '/art/semillasdeluz', destination: '/art/exhibitions/semillas-de-luz', permanent: true },
       { source: '/:locale(en|fr|es)/art/semillasdeluz', destination: '/:locale/art/exhibitions/semillas-de-luz', permanent: true },
